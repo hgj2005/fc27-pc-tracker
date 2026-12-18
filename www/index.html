@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b101b" />
+  <title>FC27 PC行情</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- 顶部栏 -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="badge-pc">PC</span>
+        <h1 class="topbar-title" id="pageTitle">FC 27 实时行情</h1>
+      </div>
+      <div class="topbar-right">
+        <span class="status-dot" id="apiStatusDot" title="接口状态"></span>
+        <button class="icon-btn" id="btnQuickRefresh" title="刷新当前页">↻</button>
+      </div>
+    </header>
+
+    <!-- 全局提示条 -->
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- 主内容区域 -->
+    <main class="main-content">
+
+      <!-- ==================== TAB 1: PC 实时查价 ==================== -->
+      <section id="tab-market" class="tab-panel active">
+        <div class="search-box">
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="搜球员英文名（如 Mbappe / Haaland / Yamal）"
+            autocomplete="off"
+          />
+          <button id="btnSearch" class="btn-primary">搜索</button>
+        </div>
+
+        <!-- 快捷筛选：高评 & 常用SBC狗粮 -->
+        <div class="chip-row" id="quickFilterRow">
+          <button class="chip active" data-preset="top">高评热门 88+</button>
+          <button class="chip" data-preset="fodder84">84 狗粮</button>
+          <button class="chip" data-preset="fodder85">85 狗粮</button>
+          <button class="chip" data-preset="fodder86">86 狗粮</button>
+          <button class="chip" data-preset="fodder87">87 狗粮</button>
+          <button class="chip" data-preset="fodder88">88 狗粮</button>
+          <button class="chip" data-preset="fodder89">89 狗粮</button>
+        </div>
+
+        <!-- 排序与高级筛选条 -->
+        <div class="filter-bar">
+          <select id="sortSelect">
+            <option value="price_asc">PC 价格：从低到高</option>
+            <option value="price_desc">PC 价格：从高到低</option>
+            <option value="rating_desc">评分：从高到低</option>
+          </select>
+          <select id="ratingFilter">
+            <option value="">全部评分</option>
+            <option value="83-83">83 评分</option>
+            <option value="84-84">84 评分</option>
+            <option value="85-85">85 评分</option>
+            <option value="86-86">86 评分</option>
+            <option value="87-87">87 评分</option>
+            <option value="88-88">88 评分</option>
+            <option value="89-89">89 评分</option>
+            <option value="90-99">90+ 高评</option>
+          </select>
+        </div>
+
+        <div class="meta-bar" id="marketMeta">
+          <span>数据源：FUTMCP PC 实时市场（约5分钟刷新）</span>
+        </div>
+
+        <div id="marketList" class="card-list">
+          <div class="empty-state">正在加载 FC 27 PC 端行情...</div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: 每日更新 & SBC ==================== -->
+      <section id="tab-updates" class="tab-panel">
+        <div class="segment-control">
+          <button class="seg-btn active" data-subtab="new">今日上新 / 截止</button>
+          <button class="seg-btn" data-subtab="sbcs">进行中 SBC</button>
+          <button class="seg-btn" data-subtab="events">活动 & 进化</button>
+        </div>
+
+        <!-- 子标签: 今日上新与即将截止 -->
+        <div id="subtab-new" class="subtab-panel active">
+          <div class="meta-bar" id="newMeta">
+            <span>展示近 48 小时新上线内容与 48 小时内即将截止的 SBC/活动</span>
+          </div>
+          <div id="newContentList" class="card-list">
+            <div class="empty-state">点击切换到此页将自动拉取每日更新...</div>
+          </div>
+        </div>
+
+        <!-- 子标签: 进行中 SBC -->
+        <div id="subtab-sbcs" class="subtab-panel">
+          <div class="search-box compact">
+            <input type="search" id="sbcSearchInput" placeholder="筛选 SBC 名称（如 Marquee / Icon / POTM）" />
+            <button id="btnSbcSearch" class="btn-secondary">筛选</button>
+          </div>
+          <div class="meta-bar" id="sbcMeta">
+            <span>按截止时间从近到远排列（约10分钟刷新）</span>
+          </div>
+          <div id="sbcList" class="card-list">
+            <div class="empty-state">等待加载 SBC 列表...</div>
+          </div>
+        </div>
+
+        <!-- 子标签: 市场活动 / Promos / Evos -->
+        <div id="subtab-events" class="subtab-panel">
+          <div class="meta-bar" id="eventsMeta">
+            <span>当前进行中的活动卡池、主题 SBC 与进化（约15分钟刷新）</span>
+          </div>
+          <div id="eventsList" class="card-list">
+            <div class="empty-state">等待加载市场活动...</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: 我的持仓 & 盯盘 ==================== -->
+      <section id="tab-portfolio" class="tab-panel">
+        <div class="summary-grid">
+          <div class="summary-card">
+            <div class="summary-label">总投入成本</div>
+            <div class="summary-val" id="pfTotalCost">0</div>
+          </div>
+          <div class="summary-card">
+            <div class="summary-label">当前 PC 市值</div>
+            <div class="summary-val" id="pfTotalValue">0</div>
+          </div>
+          <div class="summary-card full-span">
+            <div class="summary-label">税后预估净盈亏（已扣 EA 5% 交易税）</div>
+            <div class="summary-val big" id="pfNetProfit">0 (0.0%)</div>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button id="btnRefreshPortfolio" class="btn-primary flex-1">一键刷新全部 PC 现价</button>
+          <button id="btnOpenTaxCalc" class="btn-secondary">5% 税费计算器</button>
+        </div>
+
+        <div class="tip-box">
+          安全说明：本模块数据仅存在你手机本地，<strong>不登录 EA 账号</strong>，零封号风险。在「行情」页点任意球员的 <strong>+盯盘</strong> 即可加入。
+        </div>
+
+        <div id="portfolioList" class="card-list">
+          <div class="empty-state">还没有添加盯盘或持仓球员，去「行情」页搜一张卡加进来吧。</div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: 设置 ==================== -->
+      <section id="tab-settings" class="tab-panel">
+        <div class="settings-card">
+          <h3>接口与网络设置</h3>
+          <p class="settings-desc">
+            默认直连 <code>https://futmcp.com</code>（免费额度每小时 1000 次、24小时 1500 次，无需注册）。如果手机不开代理时加载超时，可部署安装包内附带的 Cloudflare Worker 并把地址填在下方。
+          </p>
+
+          <label class="field-label" for="apiBaseInput">API 基础地址</label>
+          <input type="url" id="apiBaseInput" placeholder="https://futmcp.com" />
+
+          <label class="field-label" for="apiKeyInput">FUTMCP Pro 密钥（可选，免费用户留空）</label>
+          <input type="password" id="apiKeyInput" placeholder="留空即可使用免费额度" />
+
+          <div class="action-row">
+            <button id="btnSaveSettings" class="btn-primary flex-1">保存设置</button>
+            <button id="btnTestApi" class="btn-secondary">测试连通性</button>
+          </div>
+          <div id="testResultBox" class="debug-box hidden"></div>
+        </div>
+
+        <div class="settings-card">
+          <h3>持仓数据备份</h3>
+          <p class="settings-desc">换手机或重装 App 前，可以导出本地持仓 JSON 备份。</p>
+          <div class="action-row">
+            <button id="btnExportData" class="btn-secondary flex-1">复制持仓备份</button>
+            <button id="btnImportData" class="btn-secondary flex-1">导入持仓备份</button>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <h3>关于本软件</h3>
+          <p class="settings-desc">
+            • 适用平台：EA SPORTS FC 27 — <strong>PC 端市场</strong>（附带主机端参考价）<br />
+            • 数据来源：FUTMCP 公开行情与 SBC 接口（价格约每5分钟刷新，SBC约每10分钟刷新）<br />
+            • 账号安全：纯只读行情与本地账本，绝不要求输入 EA 账号密码或 Cookie。
+          </p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 底部导航栏 -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-tab="market">
+        <span class="nav-icon">📈</span>
+        <span class="nav-text">PC行情</span>
+      </button>
+      <button class="nav-item" data-tab="updates">
+        <span class="nav-icon">🔥</span>
+        <span class="nav-text">每日更新</span>
+      </button>
+      <button class="nav-item" data-tab="portfolio">
+        <span class="nav-icon">💼</span>
+        <span class="nav-text">持仓盯盘</span>
+      </button>
+      <button class="nav-item" data-tab="settings">
+        <span class="nav-icon">⚙️</span>
+        <span class="nav-text">设置</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ==================== 球员详情 & 走势弹窗 ==================== -->
+  <div id="playerModal" class="modal hidden">
+    <div class="modal-backdrop" data-close="playerModal"></div>
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <h2 id="modalPlayerName">球员详情</h2>
+          <div id="modalPlayerSub" class="modal-sub"></div>
+        </div>
+        <button class="close-btn" data-close="playerModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="price-compare-row">
+          <div class="price-box pc">
+            <div class="price-box-label">PC 实时最低一口价</div>
+            <div class="price-box-val" id="modalPcPrice">--</div>
+            <div class="price-box-time" id="modalPcTime"></div>
+          </div>
+          <div class="price-box console">
+            <div class="price-box-label">主机端参考价</div>
+            <div class="price-box-val" id="modalConsolePrice">--</div>
+          </div>
+        </div>
+
+        <div class="chart-header">
+          <span>PC 价格走势</span>
+          <div class="chart-range-btns">
+            <button class="mini-btn active" data-hours="24">24小时</button>
+            <button class="mini-btn" data-hours="72">3天</button>
+            <button class="mini-btn" data-hours="168">7天</button>
+          </div>
+        </div>
+        <div id="chartContainer" class="chart-container">
+          <div class="empty-state small">正在拉取价格走势...</div>
+        </div>
+        <div id="chartStats" class="chart-stats"></div>
+
+        <!-- 加入持仓表单 -->
+        <div class="watch-form">
+          <h4>加入我的持仓 / 盯盘</h4>
+          <div class="form-grid">
+            <div>
+              <label class="field-label">买入单价 (金币)</label>
+              <input type="number" id="watchBuyPrice" min="0" placeholder="例如 31000" />
+            </div>
+            <div>
+              <label class="field-label">数量 (张)</label>
+              <input type="number" id="watchQty" min="1" value="1" />
+            </div>
+            <div>
+              <label class="field-label">目标卖出/提醒价</label>
+              <input type="number" id="watchTargetPrice" min="0" placeholder="可选，如 38000" />
+            </div>
+          </div>
+          <button id="btnSaveWatch" class="btn-primary full-width">保存到持仓盯盘</button>
+        </div>
+
+        <details class="raw-json-details">
+          <summary>查看原始接口 JSON（排查字段用）</summary>
+          <pre id="modalRawJson"></pre>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 5% EA 税费计算器弹窗 ==================== -->
+  <div id="taxModal" class="modal hidden">
+    <div class="modal-backdrop" data-close="taxModal"></div>
+    <div class="modal-sheet compact-sheet">
+      <div class="modal-header">
+        <h2>EA 5% 交易税计算器</h2>
+        <button class="close-btn" data-close="taxModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <label class="field-label">买入价（金币）</label>
+        <input type="number" id="taxBuyInput" placeholder="例如 100000" />
+        <label class="field-label">卖出价（金币）</label>
+        <input type="number" id="taxSellInput" placeholder="例如 115000" />
+        <div class="tax-result" id="taxCalcResult">
+          输入买入价和卖出价，自动计算 5% 扣税与保本价。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 活动详情弹窗 ==================== -->
+  <div id="eventModal" class="modal hidden">
+    <div class="modal-backdrop" data-close="eventModal"></div>
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <h2 id="eventModalTitle">活动详情</h2>
+          <div id="eventModalSub" class="modal-sub"></div>
+        </div>
+        <button class="close-btn" data-close="eventModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="eventModalItems" class="card-list">
+          <div class="empty-state">加载中...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
