@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#0d131a" />
-  <title>FC27 FUTBIN 中文PC版</title>
+  <title>FC27 FUTBIN 全卡面中文PC版</title>
   <style>
     :root {
-      --bg: #0d131a;
-      --bg-elev: #141c26;
-      --card: #1a2431;
+      --bg: #0b1017;
+      --bg-elev: #131b25;
+      --card: #192330;
       --card-hover: #212e3f;
       --border: #263447;
       --text: #f1f5f9;
@@ -22,7 +22,6 @@
       --danger: #ef4444;
       --danger-dim: rgba(239, 68, 68, 0.15);
       --info: #38bdf8;
-      --purple: #8b5cf6;
       --radius: 13px;
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
@@ -43,12 +42,12 @@
 
     #app { display: flex; flex-direction: column; min-height: 100vh; }
 
-    /* ==================== FUTBIN 风格顶部栏 ==================== */
+    /* ==================== 顶部导航栏 ==================== */
     .fb-header {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(13, 19, 26, 0.96);
+      background: rgba(11, 16, 23, 0.96);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       padding: calc(10px + var(--safe-top)) 14px 10px;
@@ -57,13 +56,7 @@
       justify-content: space-between;
       gap: 10px;
     }
-
-    .fb-logo {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
+    .fb-logo { display: flex; align-items: center; gap: 8px; }
     .fb-logo-mark {
       background: linear-gradient(135deg, #00d48a, #059669);
       color: #032e1f;
@@ -73,109 +66,53 @@
       border-radius: 7px;
       letter-spacing: 0.4px;
     }
-
-    .fb-logo-text {
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: 0.2px;
-    }
+    .fb-logo-text { font-size: 15px; font-weight: 800; }
     .fb-logo-text span { color: var(--brand); }
-
-    .fb-header-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
+    .fb-header-right { display: flex; align-items: center; gap: 8px; }
     .plat-pill {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--brand);
-      border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 11px;
-      font-weight: 800;
-      cursor: pointer;
+      display: flex; align-items: center; gap: 5px;
+      background: var(--card); border: 1px solid var(--border);
+      color: var(--brand); border-radius: 999px;
+      padding: 4px 10px; font-size: 11px; font-weight: 800; cursor: pointer;
     }
-
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--text-sub);
-    }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--text-sub); }
     .status-dot.ok { background: var(--brand); box-shadow: 0 0 8px var(--brand); }
     .status-dot.err { background: var(--danger); box-shadow: 0 0 8px var(--danger); }
-
     .icon-btn {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      width: 32px;
-      height: 32px;
-      font-size: 16px;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      border-radius: 9px; width: 32px; height: 32px; font-size: 16px;
+      cursor: pointer; display: grid; place-items: center;
     }
 
     /* ==================== 主容器 ==================== */
     .main-wrap {
       flex: 1;
-      padding: 12px 12px calc(76px + var(--safe-bottom));
-      max-width: 740px;
+      padding: 12px 10px calc(76px + var(--safe-bottom));
+      max-width: 760px;
       width: 100%;
       margin: 0 auto;
     }
-
     .tab-view { display: none; }
     .tab-view.active { display: block; }
     .sub-view { display: none; }
     .sub-view.active { display: block; }
 
     /* ==================== 搜索与表单 ==================== */
-    .search-bar {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
+    .search-bar { display: flex; gap: 8px; margin-bottom: 10px; }
     .search-bar input {
-      flex: 1;
-      background: var(--bg-elev);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 10px 12px;
-      font-size: 14px;
-      outline: none;
+      flex: 1; background: var(--bg-elev); color: var(--text);
+      border: 1px solid var(--border); border-radius: 11px;
+      padding: 10px 12px; font-size: 14px; outline: none;
     }
-    .search-bar input:focus, input:focus, select:focus {
-      border-color: var(--brand);
-    }
-
     input, select {
-      width: 100%;
-      background: var(--bg-elev);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 11px;
-      font-size: 13px;
-      outline: none;
+      width: 100%; background: var(--bg-elev); color: var(--text);
+      border: 1px solid var(--border); border-radius: 10px;
+      padding: 8px 10px; font-size: 13px; outline: none;
     }
-
+    input:focus, select:focus { border-color: var(--brand); }
     .btn-brand, .btn-ghost, .btn-danger-xs {
-      border: none;
-      border-radius: 10px;
-      padding: 9px 14px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
+      border: none; border-radius: 10px; padding: 9px 13px;
+      font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap;
     }
     .btn-brand { background: var(--brand); color: var(--brand-dark); }
     .btn-ghost { background: var(--card); color: var(--text); border: 1px solid var(--border); }
@@ -183,513 +120,534 @@
     .flex-1 { flex: 1; }
     .w-full { width: 100%; }
 
-    /* ==================== 分区块标题 ==================== */
+    /* ==================== 区块标题 ==================== */
     .sec-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      display: flex; align-items: center; justify-content: space-between;
       margin: 14px 2px 8px;
     }
     .sec-title {
-      font-size: 14px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      gap: 6px;
+      font-size: 14px; font-weight: 800; display: flex; align-items: center; gap: 6px;
     }
     .sec-title::before {
-      content: "";
-      width: 3px;
-      height: 14px;
-      border-radius: 2px;
-      background: var(--brand);
-      display: inline-block;
+      content: ""; width: 3px; height: 14px; border-radius: 2px;
+      background: var(--brand); display: inline-block;
     }
     .sec-link {
-      font-size: 12px;
-      color: var(--brand);
-      background: none;
-      border: none;
-      font-weight: 600;
-      cursor: pointer;
+      font-size: 12px; color: var(--brand); background: none;
+      border: none; font-weight: 700; cursor: pointer;
     }
 
-    /* ==================== FUTBIN 经典盾牌球员卡（横向热榜） ==================== */
+    /* =====================================================================
+       核心升级：高还原 FUTBIN 真实盾牌全卡面组件 (.fut-card)
+       支持 18+ 卡种专属纹理卡壳、顶部 OVR+位置+国旗+版本标、动态图渐变融合、
+       中部铭牌、底部六维/俱乐部联赛条 + 底部 PC 金币价格胶囊
+       ===================================================================== */
+    .fut-card-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.12s ease;
+    }
+    .fut-card-wrap:active { transform: scale(0.97); }
+
+    .fut-card {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 220 / 316;
+      overflow: hidden;
+      font-family: "DIN Alternate", "Arial Narrow", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+    }
+    .fut-card.size-sm { width: 132px; flex: 0 0 132px; }
+    .fut-card.size-lg { width: 196px; margin: 0 auto; }
+    .fut-card.size-xs { width: 78px; }
+    .fut-card.size-mini { width: 56px; flex: 0 0 56px; }
+
+    /* 整卡官方预渲染图覆盖层（若接口提供完整卡面图直接展示） */
+    .fut-full-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      z-index: 6;
+    }
+
+    /* SVG 盾牌卡壳底层 */
+    .fut-shell-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.55));
+    }
+
+    /* 卡面内容安全区 */
+    .fut-inner {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      color: var(--c-ink, #f8fafc);
+      pointer-events: none;
+    }
+
+    /* 顶部卡种徽标小条 */
+    .fut-rarity-ribbon {
+      position: absolute;
+      top: 5.5%;
+      left: 50%;
+      transform: translateX(-50%);
+      max-width: 58%;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: var(--c-accent, #fde68a);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      z-index: 4;
+    }
+    .fut-card.size-xs .fut-rarity-ribbon,
+    .fut-card.size-mini .fut-rarity-ribbon { display: none; }
+
+    /* 左侧信息柱：评分 + 位置 + 国旗 */
+    .fut-left-col {
+      position: absolute;
+      top: 15.5%;
+      left: 11.5%;
+      width: 24%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 4;
+      text-align: center;
+    }
+    .fut-ovr {
+      font-size: 24px;
+      font-weight: 900;
+      line-height: 0.92;
+      letter-spacing: -0.5px;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+    }
+    .fut-pos {
+      font-size: 11px;
+      font-weight: 900;
+      margin-top: 2px;
+      letter-spacing: 0.3px;
+      opacity: 0.95;
+    }
+    .fut-sep-sm {
+      width: 68%;
+      height: 1px;
+      background: currentColor;
+      opacity: 0.32;
+      margin: 3px 0;
+    }
+    .fut-flag {
+      font-size: 13px;
+      line-height: 1;
+      filter: drop-shadow(0 1px 2px rgba(0,0,0,0.45));
+    }
+    .fut-pos-cn {
+      font-size: 8.5px;
+      font-weight: 700;
+      opacity: 0.85;
+      margin-top: 1px;
+    }
+
+    /* 球员动态图/头像（经典右侧居中 + 底部羽化融进卡壳） */
+    .fut-portrait-wrap {
+      position: absolute;
+      top: 12.5%;
+      right: 7%;
+      width: 68%;
+      height: 50%;
+      z-index: 3;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(to bottom, #000 74%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 74%, transparent 100%);
+    }
+    .fut-portrait-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: bottom center;
+      filter: drop-shadow(0 3px 6px rgba(0,0,0,0.45));
+    }
+    .fut-portrait-silhouette {
+      width: 68%;
+      height: 78%;
+      opacity: 0.22;
+      fill: currentColor;
+      display: none;
+    }
+    .fut-portrait-wrap.no-img .fut-portrait-silhouette { display: block; }
+
+    /* 中部球星铭牌 */
+    .fut-name-plate {
+      position: absolute;
+      top: 61.5%;
+      left: 9%;
+      right: 9%;
+      text-align: center;
+      z-index: 4;
+    }
+    .fut-name-cn {
+      font-size: 13px;
+      font-weight: 900;
+      line-height: 1.1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.45);
+    }
+    .fut-name-en {
+      font-size: 9px;
+      font-weight: 700;
+      opacity: 0.78;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 1px;
+    }
+    .fut-divider {
+      height: 1px;
+      margin: 3px 10% 3px;
+      background: linear-gradient(90deg, transparent, currentColor, transparent);
+      opacity: 0.4;
+    }
+
+    /* 底部数据区：有真实六维时展示六维，无六维时展示真实俱乐部/联赛/版本（绝不编造数值） */
+    .fut-bottom-area {
+      position: absolute;
+      top: 74.5%;
+      left: 11%;
+      right: 11%;
+      bottom: 8.5%;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .fut-stats-6 {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 1px;
+      text-align: center;
+    }
+    .fut-st-lbl { font-size: 7.5px; font-weight: 700; opacity: 0.75; line-height: 1; }
+    .fut-st-val { font-size: 11.5px; font-weight: 900; line-height: 1.15; }
+
+    .fut-meta-block {
+      width: 100%;
+      text-align: center;
+      line-height: 1.25;
+    }
+    .fut-club-line {
+      font-size: 10px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .fut-league-line {
+      font-size: 8.5px;
+      font-weight: 700;
+      opacity: 0.78;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 1px;
+    }
+
+    /* 尺寸自适应微调 */
+    .fut-card.size-lg .fut-ovr { font-size: 33px; }
+    .fut-card.size-lg .fut-pos { font-size: 14px; }
+    .fut-card.size-lg .fut-flag { font-size: 18px; }
+    .fut-card.size-lg .fut-name-cn { font-size: 16px; }
+    .fut-card.size-lg .fut-name-en { font-size: 11px; }
+    .fut-card.size-lg .fut-club-line { font-size: 12px; }
+    .fut-card.size-lg .fut-league-line { font-size: 10px; }
+    .fut-card.size-lg .fut-rarity-ribbon { font-size: 10px; padding: 2px 9px; }
+
+    .fut-card.size-sm .fut-ovr { font-size: 20px; }
+    .fut-card.size-sm .fut-pos { font-size: 9.5px; }
+    .fut-card.size-sm .fut-pos-cn { display: none; }
+    .fut-card.size-sm .fut-name-cn { font-size: 11.5px; }
+    .fut-card.size-sm .fut-name-en { font-size: 8px; }
+    .fut-card.size-sm .fut-club-line { font-size: 9px; }
+
+    .fut-card.size-xs .fut-ovr { font-size: 14px; }
+    .fut-card.size-xs .fut-pos { font-size: 7.5px; }
+    .fut-card.size-xs .fut-sep-sm,
+    .fut-card.size-xs .fut-flag,
+    .fut-card.size-xs .fut-pos-cn,
+    .fut-card.size-xs .fut-name-en,
+    .fut-card.size-xs .fut-divider,
+    .fut-card.size-xs .fut-bottom-area { display: none; }
+    .fut-card.size-xs .fut-name-plate { top: 68%; }
+    .fut-card.size-xs .fut-name-cn { font-size: 9.5px; }
+
+    .fut-card.size-mini .fut-ovr { font-size: 12px; }
+    .fut-card.size-mini .fut-pos { font-size: 7px; }
+    .fut-card.size-mini .fut-sep-sm,
+    .fut-card.size-mini .fut-flag,
+    .fut-card.size-mini .fut-pos-cn,
+    .fut-card.size-mini .fut-name-plate,
+    .fut-card.size-mini .fut-bottom-area { display: none; }
+    .fut-card.size-mini .fut-portrait-wrap { top: 14%; height: 74%; width: 76%; right: 4%; }
+
+    /* 卡面下方 FUTBIN 经典金币价条 */
+    .fut-price-pill {
+      margin-top: 4px;
+      width: 92%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      background: #14202b;
+      border: 1px solid rgba(0, 212, 138, 0.4);
+      border-radius: 999px;
+      padding: 3px 8px;
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--brand);
+    }
+    .fut-price-pill.empty {
+      border-color: var(--border);
+      color: var(--text-sub);
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .coin-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fef08a, #eab308 65%, #a16207);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .fut-price-sub {
+      font-size: 10px;
+      color: var(--text-sub);
+      margin-top: 2px;
+      text-align: center;
+    }
+
+    /* 浅色卡壳（金卡、银卡、传奇白卡）使用深色文字确保高对比度 */
+    .theme-light-ink .fut-inner { --c-ink: #1e1608; }
+    .theme-light-ink .fut-ovr,
+    .theme-light-ink .fut-name-cn { text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45); }
+    .theme-light-ink .fut-rarity-ribbon {
+      background: rgba(30, 22, 8, 0.72);
+      color: #fef08a;
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    /* ==================== 卡片网格 & 横向滚动 ==================== */
     .h-scroll {
       display: flex;
       gap: 10px;
       overflow-x: auto;
-      padding: 2px 2px 8px;
+      padding: 2px 2px 10px;
       scrollbar-width: none;
     }
     .h-scroll::-webkit-scrollbar { display: none; }
 
-    .fut-shield-card {
-      flex: 0 0 112px;
-      background: linear-gradient(165deg, #2d2312 0%, #171d26 68%);
-      border: 1px solid rgba(245, 183, 38, 0.42);
-      border-radius: 14px 14px 22px 22px;
-      padding: 8px 6px 10px;
-      text-align: center;
-      position: relative;
-      cursor: pointer;
-    }
-    .fut-shield-card.special {
-      background: linear-gradient(165deg, #1f2357 0%, #171c2b 68%);
-      border-color: rgba(139, 92, 246, 0.55);
-    }
-    .fut-shield-card.icon {
-      background: linear-gradient(165deg, #3b3526 0%, #1d1e24 68%);
-      border-color: rgba(251, 232, 185, 0.55);
-    }
-    .shield-top {
-      position: relative;
-      height: 76px;
-      display: flex;
-      align-items: flex-end;
-      justify-content: flex-end;
-      overflow: hidden;
-    }
-    .shield-ovr-col {
-      position: absolute;
-      top: 0;
-      left: 2px;
-      z-index: 2;
-      text-align: center;
-      line-height: 1.05;
-    }
-    .shield-ovr {
-      font-size: 19px;
-      font-weight: 900;
-      color: #fde68a;
-      text-shadow: 0 2px 6px rgba(0,0,0,0.8);
-    }
-    .shield-pos {
-      font-size: 10px;
-      font-weight: 800;
-      color: #e2e8f0;
-      margin-top: 1px;
-    }
-    .shield-img {
-      width: 78px;
-      height: 78px;
-      object-fit: cover;
-      object-position: top center;
-      margin-right: -4px;
-    }
-    .shield-name {
-      font-size: 12px;
-      font-weight: 800;
-      margin-top: 5px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .shield-ver {
-      font-size: 10px;
-      color: var(--text-sub);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .shield-price {
-      margin-top: 5px;
-      background: rgba(0, 212, 138, 0.14);
-      color: var(--brand);
-      border-radius: 7px;
-      padding: 2px 5px;
-      font-size: 11px;
-      font-weight: 800;
-    }
-
-    /* ==================== FUTBIN 经典「最便宜狗粮评分表」 ==================== */
-    .fodder-grid {
+    .card-grid-2 {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 7px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 8px;
     }
-    .fodder-cell {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 8px 6px;
-      text-align: center;
-      cursor: pointer;
-    }
-    .fodder-cell:active { transform: scale(0.97); border-color: var(--brand); }
-    .fodder-ovr {
-      display: inline-block;
-      background: linear-gradient(135deg, #d97706, #92400e);
-      color: #fff;
-      font-weight: 900;
-      font-size: 12px;
-      padding: 1px 8px;
-      border-radius: 6px;
-    }
-    .fodder-price {
-      margin-top: 5px;
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--brand);
-    }
-    .fodder-sub {
-      font-size: 10px;
-      color: var(--text-sub);
-      margin-top: 2px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    @media (min-width: 520px) {
+      .card-grid-2 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
 
-    /* ==================== 列表球员行（FUTBIN 表格行风） ==================== */
-    .card-list { display: flex; flex-direction: column; gap: 8px; }
-
-    .player-row {
+    .grid-tile {
+      background: rgba(25, 35, 48, 0.55);
+      border: 1px solid rgba(38, 52, 71, 0.75);
+      border-radius: 14px;
+      padding: 8px 6px 8px;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 11px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 10px 11px;
-      cursor: pointer;
+    }
+
+    /* ==================== 列表行模式（带迷你真实卡壳） ==================== */
+    .card-list { display: flex; flex-direction: column; gap: 8px; }
+    .player-row {
+      display: flex; align-items: center; gap: 10px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 9px 10px; cursor: pointer;
     }
     .player-row:active { background: var(--card-hover); }
-
-    .mini-shield {
-      position: relative;
-      width: 50px;
-      height: 58px;
-      border-radius: 10px 10px 14px 14px;
-      background: linear-gradient(155deg, #c27803, #633112);
-      border: 1px solid rgba(255,255,255,0.22);
-      overflow: hidden;
-      flex-shrink: 0;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-    }
-    .mini-shield.special { background: linear-gradient(155deg, #2563eb, #7c3aed); }
-    .mini-shield.silver { background: linear-gradient(155deg, #64748b, #334155); }
-    .mini-shield-img {
-      position: absolute;
-      inset: 3px 0 0 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top center;
-      z-index: 1;
-    }
-    .mini-ovr {
-      position: absolute;
-      top: 2px;
-      left: 4px;
-      z-index: 2;
-      font-size: 13px;
-      font-weight: 900;
-      color: #fff;
-      text-shadow: 0 1px 4px rgba(0,0,0,0.9);
-      line-height: 1;
-    }
-    .mini-pos {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      text-align: center;
-      font-size: 9px;
-      font-weight: 800;
-      color: #fff;
-      background: linear-gradient(to top, rgba(0,0,0,0.82), rgba(0,0,0,0.08));
-      padding: 2px 2px 2px;
-    }
-
     .row-info { flex: 1; min-width: 0; }
-    .row-name {
-      font-size: 14px;
-      font-weight: 800;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .en-inline {
-      font-size: 11px;
-      font-weight: 500;
-      color: var(--text-sub);
-      margin-left: 3px;
-    }
-    .row-meta {
-      font-size: 11px;
-      color: var(--text-sub);
-      margin-top: 2px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    .row-name { font-size: 14px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .en-inline { font-size: 11px; font-weight: 500; color: var(--text-sub); margin-left: 3px; }
+    .row-meta { font-size: 11px; color: var(--text-sub); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .ver-pill {
-      display: inline-block;
-      margin-top: 4px;
-      font-size: 10px;
-      font-weight: 700;
-      padding: 1px 6px;
-      border-radius: 5px;
-      background: rgba(56, 189, 248, 0.14);
-      color: var(--info);
+      display: inline-block; margin-top: 4px; font-size: 10px; font-weight: 700;
+      padding: 1px 6px; border-radius: 5px; background: rgba(56, 189, 248, 0.14); color: var(--info);
     }
-
     .row-price-col { text-align: right; flex-shrink: 0; }
-    .coin-main {
-      font-size: 15px;
-      font-weight: 900;
-      color: var(--brand);
-    }
+    .coin-main { font-size: 15px; font-weight: 900; color: var(--brand); }
     .coin-main.empty { color: var(--text-sub); font-size: 12px; font-weight: 600; }
     .coin-sub { font-size: 10px; color: var(--text-sub); margin-top: 2px; }
     .row-quick-btn {
-      margin-top: 5px;
-      background: var(--gold-dim);
-      color: var(--gold);
-      border: 1px solid rgba(245, 183, 38, 0.35);
-      border-radius: 6px;
-      padding: 2px 7px;
-      font-size: 10px;
-      font-weight: 700;
+      margin-top: 4px; background: var(--gold-dim); color: var(--gold);
+      border: 1px solid rgba(245, 183, 38, 0.35); border-radius: 6px;
+      padding: 2px 7px; font-size: 10px; font-weight: 700;
     }
 
-    /* ==================== 筛选条与分页标签 ==================== */
+    /* ==================== 狗粮评分表 ==================== */
+    .fodder-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+    .fodder-cell {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 11px; padding: 8px 6px; text-align: center; cursor: pointer;
+    }
+    .fodder-cell:active { transform: scale(0.97); border-color: var(--brand); }
+    .fodder-ovr {
+      display: inline-block; background: linear-gradient(135deg, #d97706, #92400e);
+      color: #fff; font-weight: 900; font-size: 12px; padding: 1px 8px; border-radius: 6px;
+    }
+    .fodder-price { margin-top: 5px; font-size: 12px; font-weight: 800; color: var(--brand); }
+    .fodder-sub { font-size: 10px; color: var(--text-sub); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* ==================== 筛选与切换控件 ==================== */
     .chip-row {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 8px;
+      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 8px;
       scrollbar-width: none;
     }
     .chip-row::-webkit-scrollbar { display: none; }
     .chip {
-      flex: 0 0 auto;
-      background: var(--card);
-      color: var(--text-sub);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 5px 11px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
+      flex: 0 0 auto; background: var(--card); color: var(--text-sub);
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: 5px 11px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
-    .chip.active {
-      background: var(--brand-dim);
-      color: var(--brand);
-      border-color: var(--brand);
-    }
+    .chip.active { background: var(--brand-dim); color: var(--brand); border-color: var(--brand); }
+    .filter-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-bottom: 8px; }
 
-    .filter-grid-3 {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 6px;
-      margin-bottom: 8px;
+    .view-toggle-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      margin: 4px 2px 8px; font-size: 11px; color: var(--text-sub); gap: 8px;
     }
+    .view-switch {
+      display: inline-flex; background: var(--bg-elev); border: 1px solid var(--border);
+      border-radius: 8px; padding: 2px; gap: 2px; flex-shrink: 0;
+    }
+    .vs-btn {
+      background: transparent; color: var(--text-sub); border: none;
+      border-radius: 6px; padding: 4px 9px; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .vs-btn.active { background: var(--brand-dim); color: var(--brand); }
 
     .seg-bar {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      background: var(--bg-elev);
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 3px;
-      gap: 3px;
-      margin-bottom: 10px;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      background: var(--bg-elev); border: 1px solid var(--border);
+      border-radius: 11px; padding: 3px; gap: 3px; margin-bottom: 10px;
     }
     .seg-bar.two { grid-template-columns: repeat(2, 1fr); }
     .seg-btn {
-      background: transparent;
-      color: var(--text-sub);
-      border: none;
-      border-radius: 8px;
-      padding: 8px 4px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
+      background: transparent; color: var(--text-sub); border: none;
+      border-radius: 8px; padding: 8px 4px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
     .seg-btn.active { background: var(--card); color: var(--brand); }
-
     .meta-strip {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 11px;
-      color: var(--text-sub);
-      margin: 4px 2px 8px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 11px; color: var(--text-sub); margin: 4px 2px 8px;
     }
 
     /* ==================== SBC / 活动卡片 ==================== */
     .feed-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 11px 12px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 11px 12px;
     }
-    .feed-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-    }
+    .feed-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .feed-title { font-size: 14px; font-weight: 800; }
     .feed-en { font-size: 11px; color: var(--text-sub); opacity: 0.78; margin-top: 1px; }
     .feed-sub { font-size: 12px; color: var(--text-sub); margin-top: 6px; }
-    .tag-pill {
-      font-size: 10px;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 999px;
-      flex-shrink: 0;
-    }
+    .tag-pill { font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px; flex-shrink: 0; }
     .tag-new { background: var(--brand-dim); color: var(--brand); }
     .tag-end { background: var(--danger-dim); color: #fca5a5; }
     .tag-info { background: rgba(56, 189, 248, 0.16); color: var(--info); }
-
-    .sbc-detail {
-      margin-top: 8px;
-      padding-top: 8px;
-      border-top: 1px dashed var(--border);
-      font-size: 12px;
-    }
-    .chal-box {
-      background: var(--bg);
-      border-radius: 9px;
-      padding: 8px;
-      margin-top: 6px;
-    }
+    .sbc-detail { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border); font-size: 12px; }
+    .chal-box { background: var(--bg); border-radius: 9px; padding: 8px; margin-top: 6px; }
     .chal-name { font-weight: 700; color: var(--text); margin-bottom: 4px; }
     .req-ul { margin: 0; padding-left: 16px; color: var(--text-sub); font-size: 11px; }
 
-    /* ==================== 阵容绿茵球场 & 持仓 ==================== */
+    /* ==================== 绿茵球场 & 持仓 ==================== */
     .pitch-box {
-      background: radial-gradient(circle at 50% 25%, #12402d 0%, #0b261c 70%, #091d16 100%);
+      background:
+        repeating-linear-gradient(180deg, rgba(255,255,255,0.025) 0 28px, transparent 28px 56px),
+        radial-gradient(circle at 50% 25%, #134a33 0%, #0b291d 70%, #081e16 100%);
       border: 1px solid rgba(0, 212, 138, 0.35);
       border-radius: 16px;
-      padding: 12px 8px;
+      padding: 12px 6px 14px;
       margin-bottom: 12px;
     }
     .pitch-stats {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0 6px 10px;
-      margin-bottom: 8px;
-      border-bottom: 1px solid rgba(255,255,255,0.12);
-      font-size: 12px;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0 8px 10px; margin-bottom: 8px;
+      border-bottom: 1px solid rgba(255,255,255,0.12); font-size: 12px;
     }
     .pitch-row-label {
-      font-size: 10px;
-      color: rgba(255,255,255,0.55);
-      text-align: center;
-      margin: 6px 0 4px;
-      letter-spacing: 1px;
+      font-size: 10px; color: rgba(255,255,255,0.55);
+      text-align: center; margin: 7px 0 5px; letter-spacing: 1px;
     }
     .pitch-line {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 7px;
-      min-height: 52px;
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; min-height: 60px;
     }
-    .pitch-player {
-      width: 72px;
-      background: rgba(13, 19, 26, 0.84);
-      border: 1px solid rgba(245, 183, 38, 0.5);
-      border-radius: 10px;
-      padding: 4px;
-      text-align: center;
+    .pitch-slot {
       position: relative;
-      cursor: pointer;
+      display: flex; flex-direction: column; align-items: center;
     }
-    .pitch-player img {
-      width: 44px;
-      height: 44px;
-      object-fit: cover;
-      object-position: top center;
-      border-radius: 6px;
+    .pp-del {
+      position: absolute; top: -4px; right: -4px; z-index: 10;
+      width: 18px; height: 18px; border-radius: 50%;
+      background: rgba(239, 68, 68, 0.92); color: #fff;
+      border: none; font-size: 11px; font-weight: 900; cursor: pointer;
     }
-    .pitch-player .pp-ovr {
-      position: absolute;
-      top: 3px;
-      left: 4px;
-      font-size: 10px;
-      font-weight: 900;
-      color: var(--gold);
+    .pp-price {
+      margin-top: 2px; background: rgba(11, 16, 23, 0.85);
+      color: var(--brand); font-size: 9px; font-weight: 800;
+      padding: 1px 6px; border-radius: 999px;
     }
-    .pitch-player .pp-del {
-      position: absolute;
-      top: 2px;
-      right: 3px;
-      font-size: 10px;
-      color: #fca5a5;
-      background: rgba(0,0,0,0.6);
-      border: none;
-      border-radius: 4px;
-      padding: 0 3px;
-    }
-    .pitch-player .pp-name {
-      font-size: 10px;
-      font-weight: 700;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .pitch-player .pp-price { font-size: 9px; color: var(--brand); font-weight: 800; }
 
-    .summary-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    .summary-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 11px;
-    }
+    .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .summary-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 11px; }
     .summary-card.span2 { grid-column: 1 / -1; }
     .sum-label { font-size: 11px; color: var(--text-sub); }
     .sum-val { font-size: 17px; font-weight: 900; margin-top: 3px; }
     .pos-green { color: var(--brand); }
     .neg-red { color: var(--danger); }
-
-    .pf-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 11px;
-    }
+    .pf-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 11px; }
     .pf-card.hit { border-color: var(--gold); }
     .pf-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .pf-head-l { display: flex; align-items: center; gap: 9px; min-width: 0; }
-    .pf-ava {
-      width: 38px; height: 38px; border-radius: 9px;
-      background: var(--bg); object-fit: cover; object-position: top center; flex-shrink: 0;
-    }
     .pf-grid {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
       margin-top: 9px; padding-top: 9px; border-top: 1px solid var(--border); font-size: 12px;
     }
-    .pf-foot {
-      display: flex; justify-content: space-between; margin-top: 8px;
-      font-size: 11px; color: var(--text-sub);
-    }
+    .pf-foot { display: flex; justify-content: space-between; margin-top: 8px; font-size: 11px; color: var(--text-sub); }
 
-    /* ==================== 底部 5 栏导航（仿 FUTBIN） ==================== */
+    /* ==================== 底部 5 栏导航 ==================== */
     .bottom-nav {
-      position: fixed;
-      bottom: 0; left: 0; right: 0;
-      z-index: 45;
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      background: rgba(17, 24, 34, 0.97);
-      backdrop-filter: blur(12px);
-      border-top: 1px solid var(--border);
-      padding-bottom: var(--safe-bottom);
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 45;
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      background: rgba(17, 24, 34, 0.97); backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border); padding-bottom: var(--safe-bottom);
     }
     .nav-btn {
       background: none; border: none; color: var(--text-sub);
@@ -700,71 +658,64 @@
     .nav-ico { font-size: 17px; line-height: 1.2; }
     .nav-lbl { font-size: 10px; font-weight: 700; margin-top: 2px; }
 
-    /* ==================== 球员详情全功能抽屉（仿 FUTBIN 球员页） ==================== */
-    .modal {
-      position: fixed; inset: 0; z-index: 100;
-      display: flex; align-items: flex-end; justify-content: center;
-    }
+    /* ==================== 球员详情抽屉（居中大卡面展示） ==================== */
+    .modal { position: fixed; inset: 0; z-index: 100; display: flex; align-items: flex-end; justify-content: center; }
     .modal.hidden { display: none; }
-    .modal-mask { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.72); }
+    .modal-mask { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.75); }
     .modal-sheet {
       position: relative; z-index: 101;
-      width: 100%; max-width: 740px; max-height: 92vh;
+      width: 100%; max-width: 740px; max-height: 93vh;
       background: var(--bg-elev);
       border-top-left-radius: 20px; border-top-right-radius: 20px;
       border-top: 1px solid var(--border);
-      display: flex; flex-direction: column;
-      padding-bottom: var(--safe-bottom);
+      display: flex; flex-direction: column; padding-bottom: var(--safe-bottom);
     }
     .modal-top {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 13px 15px; border-bottom: 1px solid var(--border); gap: 10px;
+      padding: 12px 15px; border-bottom: 1px solid var(--border); gap: 10px;
     }
-    .modal-top-l { display: flex; align-items: center; gap: 11px; min-width: 0; }
     .modal-title { margin: 0; font-size: 16px; font-weight: 900; }
     .modal-sub { font-size: 11px; color: var(--text-sub); margin-top: 2px; }
     .close-x {
       background: var(--card); color: var(--text); border: 1px solid var(--border);
       border-radius: 8px; width: 30px; height: 30px; font-size: 14px; cursor: pointer; flex-shrink: 0;
     }
-    .modal-body { padding: 12px 14px 20px; overflow-y: auto; }
+    .modal-body { padding: 12px 14px 22px; overflow-y: auto; }
 
-    /* 全版本切换横栏 */
+    .hero-card-stage {
+      background: radial-gradient(circle at 50% 40%, rgba(0, 212, 138, 0.14), rgba(11, 16, 23, 0.85) 70%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 10px 12px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    .hero-card-note {
+      font-size: 11px; color: var(--text-sub); margin-top: 8px;
+    }
+
     .ver-strip {
       display: flex; gap: 7px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 10px;
       scrollbar-width: none;
     }
     .ver-strip::-webkit-scrollbar { display: none; }
     .ver-chip {
-      flex: 0 0 auto;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 5px 9px;
-      text-align: center;
-      cursor: pointer;
-      min-width: 72px;
+      flex: 0 0 auto; background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 6px 8px; text-align: center; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; min-width: 78px;
     }
     .ver-chip.active { border-color: var(--brand); background: var(--brand-dim); }
-    .ver-chip-ovr { font-size: 14px; font-weight: 900; color: var(--gold); }
-    .ver-chip-name { font-size: 10px; color: var(--text-sub); }
-    .ver-chip-p { font-size: 10px; font-weight: 800; color: var(--brand); margin-top: 2px; }
+    .ver-chip-name { font-size: 10px; color: var(--text-sub); margin-top: 3px; max-width: 72px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ver-chip-p { font-size: 10px; font-weight: 800; color: var(--brand); margin-top: 1px; }
 
-    .price-cards {
-      display: grid; grid-template-columns: 1.25fr 1fr; gap: 8px; margin-bottom: 10px;
-    }
-    .p-box {
-      background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 10px;
-    }
+    .price-cards { display: grid; grid-template-columns: 1.25fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .p-box { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 10px; }
     .p-box.primary { border-color: rgba(0, 212, 138, 0.45); }
     .p-lbl { font-size: 10px; color: var(--text-sub); }
     .p-val { font-size: 19px; font-weight: 900; margin-top: 3px; }
     .p-box.primary .p-val { color: var(--brand); }
     .p-note { font-size: 10px; color: var(--text-sub); margin-top: 3px; }
-
-    .modal-quick-actions {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px;
-    }
+    .modal-quick-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
 
     .chart-box {
       background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
@@ -780,17 +731,15 @@
       border-radius: 7px; padding: 3px 8px; font-size: 11px; font-weight: 700; cursor: pointer;
     }
     .r-btn.active { background: var(--brand-dim); color: var(--brand); border-color: var(--brand); }
-
     .trades-box {
       background: var(--bg); border: 1px solid var(--border); border-radius: 11px;
-      padding: 10px; margin-top: 10px; font-size: 12px;
+      padding: 10px; margin-top: 8px; font-size: 12px;
     }
     .trade-line {
       display: flex; justify-content: space-between; padding: 5px 0;
       border-bottom: 1px solid rgba(255,255,255,0.06);
     }
     .trade-line:last-child { border-bottom: none; }
-
     .watch-panel {
       background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
       padding: 11px; margin-top: 12px;
@@ -798,10 +747,7 @@
     .form-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 8px; }
     .f-lbl { display: block; font-size: 11px; color: var(--text-sub); margin: 6px 0 3px; }
 
-    .settings-box {
-      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 13px; margin-bottom: 11px;
-    }
+    .settings-box { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 13px; margin-bottom: 11px; }
     .settings-box h3 { margin: 0 0 6px; font-size: 14px; }
     .s-desc { font-size: 12px; color: var(--text-sub); margin: 0 0 8px; }
     .toggle-row {
@@ -810,12 +756,10 @@
     }
     .toggle-row:last-of-type { border-bottom: none; }
     .toggle-row input[type="checkbox"] { width: 19px; height: 19px; accent-color: var(--brand); }
-
     .action-row { display: flex; gap: 8px; margin-bottom: 10px; }
     .empty-box {
       text-align: center; padding: 26px 14px; color: var(--text-sub);
-      background: var(--card); border: 1px dashed var(--border); border-radius: var(--radius);
-      font-size: 13px;
+      background: var(--card); border: 1px dashed var(--border); border-radius: var(--radius); font-size: 13px;
     }
     .empty-box.plain { background: transparent; border: none; padding: 14px; }
     .err-box {
@@ -838,15 +782,150 @@
   </style>
 </head>
 <body>
+  <!-- ==================== 全局共享 FUT 卡壳 SVG 渐变库（零重复ID、丝滑渲染） ==================== -->
+  <svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+    <defs>
+      <!-- 1. 稀有金卡 Gold Rare -->
+      <linearGradient id="bg-gold-rare" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#f9e38c"/><stop offset="45%" stop-color="#dfb143"/><stop offset="100%" stop-color="#9b6f17"/>
+      </linearGradient>
+      <linearGradient id="bd-gold-rare" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#fff8d6"/><stop offset="100%" stop-color="#b8861d"/>
+      </linearGradient>
+
+      <!-- 2. 普通金卡 Gold Common -->
+      <linearGradient id="bg-gold-common" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#e5c66c"/><stop offset="100%" stop-color="#aa822b"/>
+      </linearGradient>
+
+      <!-- 3. 银卡 Silver -->
+      <linearGradient id="bg-silver" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#eef2f6"/><stop offset="50%" stop-color="#b8c4d1"/><stop offset="100%" stop-color="#758496"/>
+      </linearGradient>
+      <linearGradient id="bd-silver" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#64748b"/>
+      </linearGradient>
+
+      <!-- 4. 铜卡 Bronze -->
+      <linearGradient id="bg-bronze" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#e0a57c"/><stop offset="55%" stop-color="#ad6c41"/><stop offset="100%" stop-color="#6b3b1e"/>
+      </linearGradient>
+
+      <!-- 5. 周黑 TOTW -->
+      <linearGradient id="bg-totw" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#2c2924"/><stop offset="45%" stop-color="#121214"/><stop offset="100%" stop-color="#261f12"/>
+      </linearGradient>
+      <linearGradient id="bd-totw" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fde68a"/><stop offset="50%" stop-color="#d4a024"/><stop offset="100%" stop-color="#fef08a"/>
+      </linearGradient>
+
+      <!-- 6. 传奇 Icon -->
+      <linearGradient id="bg-icon" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fffdf5"/><stop offset="48%" stop-color="#ebe1c6"/><stop offset="100%" stop-color="#c9b481"/>
+      </linearGradient>
+      <linearGradient id="bd-icon" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#ffffff"/><stop offset="50%" stop-color="#e2c374"/><stop offset="100%" stop-color="#9e7b2f"/>
+      </linearGradient>
+
+      <!-- 7. 英雄 Hero -->
+      <linearGradient id="bg-hero" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#23124d"/><stop offset="48%" stop-color="#4e136b"/><stop offset="100%" stop-color="#0d2a5c"/>
+      </linearGradient>
+      <linearGradient id="bd-hero" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#f472b6"/><stop offset="50%" stop-color="#facc15"/><stop offset="100%" stop-color="#38bdf8"/>
+      </linearGradient>
+
+      <!-- 8. 年度最佳 TOTY -->
+      <linearGradient id="bg-toty" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#1e40af"/><stop offset="50%" stop-color="#0f1f5c"/><stop offset="100%" stop-color="#091136"/>
+      </linearGradient>
+      <linearGradient id="bd-toty" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#eab308"/><stop offset="100%" stop-color="#fef9c3"/>
+      </linearGradient>
+
+      <!-- 9. 赛季最佳 TOTS -->
+      <linearGradient id="bg-tots" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#0b286b"/><stop offset="55%" stop-color="#1749b8"/><stop offset="100%" stop-color="#07173b"/>
+      </linearGradient>
+      <linearGradient id="bd-tots" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#fde047"/><stop offset="100%" stop-color="#38bdf8"/>
+      </linearGradient>
+
+      <!-- 10. 月最佳 POTM -->
+      <linearGradient id="bg-potm" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#3b0764"/><stop offset="55%" stop-color="#701a75"/><stop offset="100%" stop-color="#1f083d"/>
+      </linearGradient>
+      <linearGradient id="bd-potm" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#f0abfc"/><stop offset="100%" stop-color="#ec4899"/>
+      </linearGradient>
+
+      <!-- 11. 欧战动态 RTTK / RTTF -->
+      <linearGradient id="bg-rttk" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#0c1e5b"/><stop offset="55%" stop-color="#1d3fa8"/><stop offset="100%" stop-color="#091338"/>
+      </linearGradient>
+      <linearGradient id="bd-rttk" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#7dd3fc"/><stop offset="100%" stop-color="#818cf8"/>
+      </linearGradient>
+
+      <!-- 12. 进化卡 Evolution -->
+      <linearGradient id="bg-evo" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#064e3b"/><stop offset="55%" stop-color="#047857"/><stop offset="100%" stop-color="#022c22"/>
+      </linearGradient>
+      <linearGradient id="bd-evo" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#6ee7b7"/><stop offset="100%" stop-color="#00d48a"/>
+      </linearGradient>
+
+      <!-- 13. 冬季百搭 Winter Wildcards -->
+      <linearGradient id="bg-winter" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#0f3d56"/><stop offset="50%" stop-color="#165a72"/><stop offset="100%" stop-color="#3b1227"/>
+      </linearGradient>
+      <linearGradient id="bd-winter" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#bae6fd"/><stop offset="50%" stop-color="#fde68a"/><stop offset="100%" stop-color="#fb7185"/>
+      </linearGradient>
+
+      <!-- 14. 雷霆 Thunderstruck / 红黑活动 -->
+      <linearGradient id="bg-thunder" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#3a0d16"/><stop offset="50%" stop-color="#1c1018"/><stop offset="100%" stop-color="#4c1414"/>
+      </linearGradient>
+      <linearGradient id="bd-thunder" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fca5a5"/><stop offset="50%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#ef4444"/>
+      </linearGradient>
+
+      <!-- 15. 未来之星 / 生日卡 -->
+      <linearGradient id="bg-future" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#311068"/><stop offset="50%" stop-color="#6d28d9"/><stop offset="100%" stop-color="#be185d"/>
+      </linearGradient>
+      <linearGradient id="bd-future" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#67e8f9"/><stop offset="50%" stop-color="#f472b6"/><stop offset="100%" stop-color="#fde047"/>
+      </linearGradient>
+
+      <!-- 16. 通用活动特殊卡 Promo -->
+      <linearGradient id="bg-special" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#1e1b4b"/><stop offset="50%" stop-color="#312e81"/><stop offset="100%" stop-color="#0f172a"/>
+      </linearGradient>
+      <linearGradient id="bd-special" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#38bdf8"/><stop offset="50%" stop-color="#c084fc"/><stop offset="100%" stop-color="#fbbf24"/>
+      </linearGradient>
+
+      <!-- 高光扫射层 -->
+      <linearGradient id="card-sheen" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.28"/>
+        <stop offset="36%" stop-color="#ffffff" stop-opacity="0.04"/>
+        <stop offset="58%" stop-color="#ffffff" stop-opacity="0.14"/>
+        <stop offset="100%" stop-color="#000000" stop-opacity="0.25"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
   <div id="app">
     <!-- 顶部栏 -->
     <header class="fb-header">
       <div class="fb-logo">
         <span class="fb-logo-mark">FB27</span>
-        <div class="fb-logo-text">FUTBIN<span>风格</span> · 中文版</div>
+        <div class="fb-logo-text">FUTBIN<span>全卡面</span></div>
       </div>
       <div class="fb-header-right">
-        <button class="plat-pill" id="btnTogglePlatform" title="点击切换主显示平台">
+        <button class="plat-pill" id="btnTogglePlatform" title="点击切换主平台">
           <span class="status-dot" id="apiStatusDot"></span>
           <span id="platBadgeText">PC 市场</span>
         </button>
@@ -857,7 +936,7 @@
     <div id="toast" class="toast hidden"></div>
 
     <main class="main-wrap">
-      <!-- ==================== TAB 1: 首页（FUTBIN 经典总览） ==================== -->
+      <!-- ==================== TAB 1: 首页 ==================== -->
       <section id="view-home" class="tab-view active">
         <div class="search-bar">
           <input type="search" id="homeSearchInput" placeholder="搜球星中/英文名（如 姆巴佩 / 大罗 / 贝林）" autocomplete="off" />
@@ -865,11 +944,11 @@
         </div>
 
         <div class="sec-head">
-          <div class="sec-title">热门高评球星（PC 实时）</div>
-          <button class="sec-link" data-jump="players">全部球员 ›</button>
+          <div class="sec-title">热门球星全卡面（PC 实时）</div>
+          <button class="sec-link" data-jump="players">全部卡面 ›</button>
         </div>
         <div id="homePopularRow" class="h-scroll">
-          <div class="empty-box" style="width:100%;">正在加载热门球员...</div>
+          <div class="empty-box" style="width:100%;">正在加载热门球星卡面...</div>
         </div>
 
         <div class="sec-head">
@@ -888,7 +967,7 @@
         </div>
 
         <div class="sec-head">
-          <div class="sec-title">今日游戏更新（新卡 / 新 SBC / 快截止）</div>
+          <div class="sec-title">今日游戏更新（新活动 / 新 SBC / 快截止）</div>
           <button class="sec-link" data-jump="sbc">全部更新 ›</button>
         </div>
         <div id="homeNewFeed" class="card-list">
@@ -896,7 +975,7 @@
         </div>
       </section>
 
-      <!-- ==================== TAB 2: 球员数据库 ==================== -->
+      <!-- ==================== TAB 2: 球员卡面库 ==================== -->
       <section id="view-players" class="tab-view">
         <div class="search-bar">
           <input type="search" id="dbSearchInput" placeholder="输入中文名、外号或英文名（如 小熊 / B费 / Yamal）" autocomplete="off" />
@@ -946,12 +1025,16 @@
           </select>
         </div>
 
-        <div class="meta-strip" id="dbMeta">
-          <span>FUTMCP 实时市场（约5分钟刷新）</span>
+        <div class="view-toggle-bar">
+          <span id="dbMeta">FUTMCP 实时市场（约5分钟刷新）</span>
+          <div class="view-switch">
+            <button class="vs-btn active" data-view-mode="cards">全卡面</button>
+            <button class="vs-btn" data-view-mode="list">列表</button>
+          </div>
         </div>
 
-        <div id="dbList" class="card-list">
-          <div class="empty-box">正在加载球员库...</div>
+        <div id="dbList">
+          <div class="empty-box">正在加载球员卡面...</div>
         </div>
       </section>
 
@@ -978,7 +1061,7 @@
         </div>
 
         <div id="sub-events" class="sub-view">
-          <div class="meta-strip" id="eventsMeta"><span>点击任意活动可查看该活动卡池的实时价格</span></div>
+          <div class="meta-strip" id="eventsMeta"><span>点击任意活动可查看该活动全部卡面与实时价格</span></div>
           <div id="eventsList" class="card-list"><div class="empty-box">正在加载当前活动与进化...</div></div>
         </div>
       </section>
@@ -987,10 +1070,9 @@
       <section id="view-squad" class="tab-view">
         <div class="seg-bar two">
           <button class="seg-btn active" data-sqsub="portfolio">持仓盯盘 & 税费</button>
-          <button class="seg-btn" data-sqsub="pitch">我的阵容估价</button>
+          <button class="seg-btn" data-sqsub="pitch">我的绿茵阵容</button>
         </div>
 
-        <!-- 子页 1: 持仓与盯盘 -->
         <div id="sqsub-portfolio" class="sub-view active">
           <div class="summary-grid">
             <div class="summary-card">
@@ -1013,11 +1095,10 @@
           </div>
 
           <div id="pfList" class="card-list">
-            <div class="empty-box">还没有盯盘球员。在首页或球员库点任意球员即可加入持仓或首发阵容。</div>
+            <div class="empty-box">还没有盯盘球员。在首页或球员库点任意卡面即可加入持仓或首发阵容。</div>
           </div>
         </div>
 
-        <!-- 子页 2: 简易 11 人绿茵阵容估价 -->
         <div id="sqsub-pitch" class="sub-view">
           <div class="pitch-box">
             <div class="pitch-stats">
@@ -1037,20 +1118,20 @@
             <button class="btn-brand flex-1" id="btnRefreshSquad">刷新整套阵容最新价格</button>
             <button class="btn-ghost" id="btnClearSquad">清空阵容</button>
           </div>
-          <div class="meta-strip"><span>在任意球员详情页点「+ 加入阵容」即可上阵估价，全部数据仅存手机本地。</span></div>
+          <div class="meta-strip"><span>在任意球员卡面详情页点「+ 加入阵容」即可上阵估价，全部数据仅存手机本地。</span></div>
         </div>
       </section>
 
-      <!-- ==================== TAB 5: 设置与更多 ==================== -->
+      <!-- ==================== TAB 5: 设置 ==================== -->
       <section id="view-more" class="tab-view">
         <div class="settings-box">
-          <h3>显示与翻译偏好</h3>
+          <h3>卡面与翻译偏好</h3>
           <div class="toggle-row">
             <span>默认查看 PC 市场（关闭则切为主机端）</span>
             <input type="checkbox" id="chkPcFirst" />
           </div>
           <div class="toggle-row">
-            <span>显示球员头像（EA / SoFIFA 多级兜底）</span>
+            <span>加载球员动态图 / 官方头像</span>
             <input type="checkbox" id="chkShowImg" />
           </div>
           <div class="toggle-row">
@@ -1063,7 +1144,7 @@
         <div class="settings-box">
           <h3>行情接口与代理设置</h3>
           <p class="s-desc">
-            默认直连公开免费的 <code>https://futmcp.com</code>（每小时 1000 次 / 每日 1500 次，无需注册，不登 EA 账号）。若国内网络直连超时，可填入 Cloudflare Worker 中转地址。
+            默认直连公开免费的 <code>https://futmcp.com</code>（每小时 1000 次 / 每日 1500 次，无需注册，不登 EA 账号）。国内网络直连超时时，可填入 Cloudflare Worker 中转地址。
           </p>
           <label class="f-lbl" for="apiBaseInput">API 基础地址</label>
           <input type="url" id="apiBaseInput" placeholder="https://futmcp.com" />
@@ -1085,11 +1166,10 @@
         </div>
 
         <div class="settings-box">
-          <h3>关于本软件（诚实说明）</h3>
+          <h3>关于卡面与数据源（诚实说明）</h3>
           <p class="s-desc">
-            • 界面参考 FUTBIN 习惯打造，专为 <strong>FC 27 PC 端中文玩家</strong>优化，无广告、不登录 EA 账号、零封号风险。<br/>
-            • 实时行情、全版本卡、成交/挂单、SBC 与每日更新来源于 FUTMCP 公开接口（约 5–15 分钟刷新）。<br/>
-            • 说明：FUTMCP 公开接口不含游戏内六维小属性（速度/射门等），故卡面仅展示真实 OVR、位置、版本与实时行情，不编造数值。
+            • 每张卡按真实卡种（普金/周黑/传奇/英雄/TOTY/TOTS/欧战动态/月最佳/冬季百搭/未来之星/雷霆/进化等）实时合成 FUTBIN 风格盾牌卡面，并叠加球员动态图/头像、国旗与实时价格。<br/>
+            • 若接口返回六维属性或官方整卡图片链接，软件会自动直接呈现；若公开接口未提供六维小属性，卡面下方展示真实的俱乐部/联赛信息，不编造任何数值。
           </p>
         </div>
       </section>
@@ -1098,35 +1178,37 @@
     <!-- 底部 5 栏导航 -->
     <nav class="bottom-nav">
       <button class="nav-btn active" data-tab="home"><span class="nav-ico">🏠</span><span class="nav-lbl">首页</span></button>
-      <button class="nav-btn" data-tab="players"><span class="nav-ico">⚽</span><span class="nav-lbl">球员库</span></button>
+      <button class="nav-btn" data-tab="players"><span class="nav-ico">🃏</span><span class="nav-lbl">球员卡面</span></button>
       <button class="nav-btn" data-tab="sbc"><span class="nav-ico">🔥</span><span class="nav-lbl">SBC/更新</span></button>
       <button class="nav-btn" data-tab="squad"><span class="nav-ico">🏟️</span><span class="nav-lbl">阵容/持仓</span></button>
       <button class="nav-btn" data-tab="more"><span class="nav-ico">⚙️</span><span class="nav-lbl">设置</span></button>
     </nav>
   </div>
 
-  <!-- ==================== 球员详情全功能弹窗 ==================== -->
+  <!-- ==================== 球员详情全卡面抽屉 ==================== -->
   <div id="playerModal" class="modal hidden">
     <div class="modal-mask" data-close="playerModal"></div>
     <div class="modal-sheet">
       <div class="modal-top">
-        <div class="modal-top-l">
-          <div id="mAvatarSlot"></div>
-          <div style="min-width:0;">
-            <h2 class="modal-title" id="mName">球员详情</h2>
-            <div class="modal-sub" id="mSub"></div>
-          </div>
+        <div style="min-width:0;">
+          <h2 class="modal-title" id="mName">球员详情</h2>
+          <div class="modal-sub" id="mSub"></div>
         </div>
         <button class="close-x" data-close="playerModal">✕</button>
       </div>
       <div class="modal-body">
-        <!-- 同球员全部版本切换（All Versions） -->
+        <!-- 居中大号完整卡面展示台（跟 FUTBIN 详情页一致） -->
+        <div class="hero-card-stage">
+          <div id="mHeroCardSlot"></div>
+          <div class="hero-card-note" id="mHeroCardNote"></div>
+        </div>
+
+        <!-- 同球员全版本卡面切换 -->
         <div id="mVersionsWrap" class="hidden">
-          <div class="p-lbl" style="margin-bottom:5px;">该球员全部卡种（点击切换查看价格）</div>
+          <div class="p-lbl" style="margin-bottom:5px;">该球员全部卡种（点不同卡面切换）</div>
           <div id="mVersionsStrip" class="ver-strip"></div>
         </div>
 
-        <!-- 双平台对比 + 税后到手 -->
         <div class="price-cards">
           <div class="p-box primary">
             <div class="p-lbl" id="mMainPlatLbl">PC 实时最低一口价</div>
@@ -1145,7 +1227,6 @@
           <button class="btn-ghost" id="btnJumpWatch">↓ 记录持仓盯盘</button>
         </div>
 
-        <!-- 价格走势折线图 -->
         <div class="chart-head">
           <span id="mChartTitle">PC 价格走势</span>
           <div class="range-btns">
@@ -1157,7 +1238,6 @@
         <div id="mChartBox" class="chart-box"><div class="empty-box plain">加载走势中...</div></div>
         <div id="mChartStats" class="meta-strip"></div>
 
-        <!-- 实时市场挂单 / 最近成交 -->
         <div class="chart-head">
           <span>实时在售挂单 & 最近成交</span>
           <div class="range-btns">
@@ -1167,7 +1247,6 @@
         </div>
         <div id="mTradesBox" class="trades-box"><div class="empty-box plain">正在拉取实时挂单...</div></div>
 
-        <!-- 持仓盯盘表单 -->
         <div class="watch-panel" id="mWatchPanel">
           <div style="font-weight:800;font-size:13px;margin-bottom:4px;">加入持仓 / 价格提醒</div>
           <div class="form-3">
@@ -1179,14 +1258,14 @@
         </div>
 
         <details class="raw-details">
-          <summary>查看原始接口 JSON（排查字段用）</summary>
+          <summary>查看原始接口 JSON（若某张卡图/字段不准可截图发我对齐）</summary>
           <pre class="debug-pre" id="mRawJson"></pre>
         </details>
       </div>
     </div>
   </div>
 
-  <!-- ==================== 活动卡池弹窗 ==================== -->
+  <!-- ==================== 活动卡池全卡面弹窗 ==================== -->
   <div id="eventModal" class="modal hidden">
     <div class="modal-mask" data-close="eventModal"></div>
     <div class="modal-sheet">
@@ -1198,7 +1277,7 @@
         <button class="close-x" data-close="eventModal">✕</button>
       </div>
       <div class="modal-body">
-        <div id="evModalList" class="card-list"><div class="empty-box">正在加载...</div></div>
+        <div id="evModalList" class="card-grid-2"><div class="empty-box" style="grid-column:1/-1;">正在加载活动卡面...</div></div>
       </div>
     </div>
   </div>
@@ -1224,9 +1303,9 @@
   </div>
 
   <script>
-// FC 27 FUTBIN 风格中文 PC 版 — 完整单文件逻辑
+// FC 27 FUTBIN 全卡面中文 PC 版 v4.0
 const KEY_CFG = "fc27_fb_cfg_v3";
-const KEY_PF = "fc27_portfolio_v1"; // 沿用旧版 key，升级不丢持仓
+const KEY_PF = "fc27_portfolio_v1";
 const KEY_SQ = "fc27_fb_squad_v3";
 const KEY_TR = "fc27_trans_cache_v2";
 
@@ -1236,6 +1315,7 @@ const DEFAULT_CFG = {
   platform: "pc",
   showImages: true,
   autoTranslate: true,
+  dbViewMode: "cards",
 };
 
 const state = {
@@ -1249,10 +1329,11 @@ const state = {
   modalItem: null,
   modalTradeTab: "trades",
   lastDbQuery: null,
-  loaded: { home: false, players: false, new: false, sbcs: false, events: false, fodder: false },
+  lastDbItems: [],
+  loaded: { home: false, players: false, new: false, sbcs: false, events: false },
 };
 
-// ==================== 本地中文足球词典 ====================
+// ==================== 中文足球词典 + 国旗映射 ====================
 const POS_CN = {
   GK:"门将", CB:"中卫", LB:"左后卫", RB:"右后卫", LWB:"左翼卫", RWB:"右翼卫",
   CDM:"后腰", CM:"中前卫", CAM:"前腰", LM:"左前卫", RM:"右前卫",
@@ -1261,16 +1342,20 @@ const POS_CN = {
 
 const VERSION_CN = {
   "rare":"稀有普金", "common":"普通普金", "gold rare":"稀有金卡", "gold common":"普通金卡",
-  "silver rare":"稀有银卡", "silver common":"普通银卡", "bronze rare":"稀有铜卡",
-  "team of the week":"周黑 TOTW", "totw":"周黑 TOTW", "icon":"传奇 Icon", "hero":"英雄 Hero",
-  "base icon":"基础传奇", "base hero":"基础英雄", "potm":"月最佳 POTM", "player of the month":"月最佳 POTM",
-  "toty":"年度最佳 TOTY", "tots":"赛季最佳 TOTS", "sbc":"SBC 专属", "showdown":"对决 Showdown",
-  "trailblazers":"开拓者", "centurions":"百夫长", "thunderstruck":"雷霆",
-  "winter wildcards":"冬季百搭", "future stars":"未来之星", "fut birthday":"生日卡",
-  "rush":"冲刺 Rush", "rttk":"欧战动态 RTTK", "rttf":"淘汰赛动态 RTTF",
+  "silver rare":"稀有银卡", "silver common":"普通银卡", "bronze rare":"稀有铜卡", "bronze common":"普通铜卡",
+  "team of the week":"周黑 TOTW", "totw":"周黑 TOTW", "inform":"周黑 TOTW",
+  "icon":"传奇 Icon", "hero":"英雄 Hero", "base icon":"基础传奇", "base hero":"基础英雄",
+  "potm":"月最佳 POTM", "player of the month":"月最佳 POTM",
+  "toty":"年度最佳 TOTY", "team of the year":"年度最佳 TOTY",
+  "tots":"赛季最佳 TOTS", "team of the season":"赛季最佳 TOTS",
+  "sbc":"SBC 专属", "showdown":"对决 Showdown", "trailblazers":"开拓者",
+  "centurions":"百夫长", "thunderstruck":"雷霆", "winter wildcards":"冬季百搭",
+  "future stars":"未来之星", "fut birthday":"生日卡", "rush":"冲刺 Rush",
+  "rttk":"欧战动态 RTTK", "rttf":"淘汰赛动态 RTTF", "ucl":"欧冠卡",
   "track stars":"田径之星", "globetrotters":"环球旅行者", "numero fut":"号码卡",
   "grassroot greats":"草根巨星", "dreamchasers":"追梦者", "immortals":"不朽传奇",
-  "shapeshifters":"变位卡", "futties":"粉卡 FUTTIES", "special":"特殊卡", "promo":"活动卡", "evo":"进化卡",
+  "shapeshifters":"变位卡", "futties":"粉卡 FUTTIES", "evolution":"进化卡",
+  "evo":"进化卡", "special":"特殊卡", "promo":"活动卡",
 };
 
 const LEAGUE_CN = {
@@ -1287,15 +1372,30 @@ const NATION_CN = {
   "france":"法国", "spain":"西班牙", "england":"英格兰", "brazil":"巴西",
   "argentina":"阿根廷", "germany":"德国", "portugal":"葡萄牙", "netherlands":"荷兰",
   "italy":"意大利", "belgium":"比利时", "norway":"挪威", "uruguay":"乌拉圭",
-  "croatia":"克罗地亚", "korea republic":"韩国", "japan":"日本", "egypt":"埃及",
+  "croatia":"克罗地亚", "korea republic":"韩国", "south korea":"韩国", "japan":"日本", "egypt":"埃及",
   "poland":"波兰", "colombia":"哥伦比亚", "morocco":"摩洛哥", "nigeria":"尼日利亚",
   "senegal":"塞内加尔", "switzerland":"瑞士", "denmark":"丹麦", "austria":"奥地利",
-  "sweden":"瑞典", "united states":"美国", "canada":"加拿大", "scotland":"苏格兰",
+  "sweden":"瑞典", "united states":"美国", "usa":"美国", "canada":"加拿大", "scotland":"苏格兰",
   "wales":"威尔士", "serbia":"塞尔维亚", "turkey":"土耳其", "türkiye":"土耳其",
   "georgia":"格鲁吉亚", "ghana":"加纳", "cameroon":"喀麦隆", "ivory coast":"科特迪瓦",
   "côte d'ivoire":"科特迪瓦", "algeria":"阿尔及利亚", "mexico":"墨西哥",
   "chile":"智利", "ecuador":"厄瓜多尔", "ukraine":"乌克兰", "slovenia":"斯洛文尼亚",
-  "china pr":"中国", "australia":"澳大利亚",
+  "slovakia":"斯洛伐克", "hungary":"匈牙利", "czechia":"捷克", "china pr":"中国", "australia":"澳大利亚",
+};
+
+const NATION_FLAG = {
+  "france":"🇫🇷", "spain":"🇪🇸", "england":"🏴󠁧󠁢󠁥󠁮󠁧󠁿", "brazil":"🇧🇷", "argentina":"🇦🇷",
+  "germany":"🇩🇪", "portugal":"🇵🇹", "netherlands":"🇳🇱", "italy":"🇮🇹", "belgium":"🇧🇪",
+  "norway":"🇳🇴", "uruguay":"🇺🇾", "croatia":"🇭🇷", "korea republic":"🇰🇷", "south korea":"🇰🇷",
+  "japan":"🇯🇵", "egypt":"🇪🇬", "poland":"🇵🇱", "colombia":"🇨🇴", "morocco":"🇲🇦",
+  "nigeria":"🇳🇬", "senegal":"🇸🇳", "switzerland":"🇨🇭", "denmark":"🇩🇰", "austria":"🇦🇹",
+  "sweden":"🇸🇪", "united states":"🇺🇸", "usa":"🇺🇸", "canada":"🇨🇦", "scotland":"🏴󠁧󠁢󠁳󠁣󠁴󠁿",
+  "wales":"🏴󠁧󠁢󠁷󠁬󠁳󠁿", "serbia":"🇷🇸", "turkey":"🇹🇷", "türkiye":"🇹🇷", "georgia":"🇬🇪",
+  "ghana":"🇬🇭", "cameroon":"🇨🇲", "ivory coast":"🇨🇮", "côte d'ivoire":"🇨🇮", "algeria":"🇩🇿",
+  "mexico":"🇲🇽", "chile":"🇨🇱", "ecuador":"🇪🇨", "ukraine":"🇺🇦", "slovenia":"🇸🇮",
+  "slovakia":"🇸🇰", "hungary":"🇭🇺", "czechia":"🇨🇿", "china pr":"🇨🇳", "australia":"🇦🇺",
+  "ireland":"🇮🇪", "republic of ireland":"🇮🇪", "greece":"🇬🇷", "romania":"🇷🇴", "peru":"🇵🇪",
+  "paraguay":"🇵🇾", "jamaica":"🇯🇲", "costa rica":"🇨🇷", "iceland":"🇮🇸", "finland":"🇫🇮",
 };
 
 const CLUB_CN = {
@@ -1368,7 +1468,7 @@ const CN_ALIAS = {
   "齐祖":"Zidane", "小贝":"Beckham", "卡神":"Kaka",
 };
 
-// ==================== 通用工具 ====================
+// ==================== 工具函数 ====================
 function loadJSON(k, fallback) {
   try {
     const raw = localStorage.getItem(k);
@@ -1379,39 +1479,22 @@ function loadJSON(k, fallback) {
     return Array.isArray(fallback) ? [...fallback] : { ...fallback };
   }
 }
-
-function saveJSON(k, val) {
-  try { localStorage.setItem(k, JSON.stringify(val)); } catch {}
-}
-
-function norm(s) {
-  return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
-}
-
-function esc(s) {
-  return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-}
-
+function saveJSON(k, val) { try { localStorage.setItem(k, JSON.stringify(val)); } catch {} }
+function norm(s) { return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim(); }
+function esc(s) { return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
 function toast(msg) {
   const el = document.getElementById("toast");
-  el.textContent = msg;
-  el.classList.remove("hidden");
-  clearTimeout(toast._t);
-  toast._t = setTimeout(() => el.classList.add("hidden"), 2500);
+  el.textContent = msg; el.classList.remove("hidden");
+  clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.add("hidden"), 2500);
 }
-
 function setStatus(ok) {
   const d = document.getElementById("apiStatusDot");
-  d.classList.remove("ok", "err");
-  d.classList.add(ok ? "ok" : "err");
+  d.classList.remove("ok", "err"); d.classList.add(ok ? "ok" : "err");
 }
-
 function fmtCoins(v) {
   if (v === null || v === undefined || Number.isNaN(Number(v))) return "暂无";
-  const n = Math.round(Number(v));
-  return n.toLocaleString("zh-CN");
+  return Math.round(Number(v)).toLocaleString("zh-CN");
 }
-
 function fmtShortCoins(v) {
   if (v === null || v === undefined || Number.isNaN(Number(v))) return "暂无";
   const n = Math.round(Number(v));
@@ -1419,7 +1502,6 @@ function fmtShortCoins(v) {
   if (n >= 10000) return (n / 1000).toFixed(1).replace(/\.0$/, "") + "K";
   return n.toLocaleString("zh-CN");
 }
-
 function fmtAgo(ts) {
   if (!ts) return "";
   const s = ts > 1e12 ? Math.floor(ts / 1000) : Number(ts);
@@ -1429,20 +1511,16 @@ function fmtAgo(ts) {
   if (d < 86400) return `${Math.floor(d / 3600)}小时前`;
   return `${Math.floor(d / 86400)}天前`;
 }
-
 function fmtLeft(ts) {
   if (!ts) return "长期 / 未知截止";
   const s = ts > 1e12 ? Math.floor(ts / 1000) : Number(ts);
   const diff = s - Math.floor(Date.now() / 1000);
   if (diff <= 0) return "已截止";
-  const d = Math.floor(diff / 86400);
-  const h = Math.floor((diff % 86400) / 3600);
-  const m = Math.floor((diff % 3600) / 60);
+  const d = Math.floor(diff / 86400), h = Math.floor((diff % 86400) / 3600), m = Math.floor((diff % 3600) / 60);
   if (d > 0) return `剩 ${d}天 ${h}小时`;
   if (h > 0) return `剩 ${h}小时 ${m}分`;
   return `剩 ${m}分钟`;
 }
-
 function mainPlat() { return state.cfg.platform === "console" ? "console" : "pc"; }
 function altPlat() { return mainPlat() === "pc" ? "console" : "pc"; }
 function platLabel(p) { return p === "pc" ? "PC" : "主机"; }
@@ -1452,21 +1530,14 @@ function dictHit(dict, text) {
   if (!text) return "";
   const k = norm(text);
   if (dict[k]) return dict[k];
-  for (const [dk, dv] of Object.entries(dict)) {
-    if (k.includes(dk)) return dv;
-  }
+  for (const [dk, dv] of Object.entries(dict)) { if (k.includes(dk)) return dv; }
   return "";
 }
-
-function trPos(pos) {
-  const up = String(pos || "").toUpperCase().trim();
-  return POS_CN[up] || up || "--";
-}
-
-function trVer(ver, special) {
-  return dictHit(VERSION_CN, ver) || ver || (special ? "特殊卡" : "普金");
-}
-
+function trPos(pos) { const up = String(pos || "").toUpperCase().trim(); return POS_CN[up] || up || "--"; }
+function trVer(ver, special) { return dictHit(VERSION_CN, ver) || ver || (special ? "特殊卡" : "普金"); }
+function trFlag(nation) { return dictHit(NATION_FLAG, nation) || "🌐"; }
+function trClub(club) { return dictHit(CLUB_CN, club) || club || ""; }
+function trLeague(league) { return dictHit(LEAGUE_CN, league) || league || ""; }
 function trNameLocal(name) {
   if (!name) return "";
   const k = norm(name);
@@ -1475,14 +1546,9 @@ function trNameLocal(name) {
   for (const dk of keys) { if (k.includes(dk)) return PLAYER_CN[dk]; }
   return state.trCache["p:" + name] || "";
 }
-
 function trMeta(item) {
-  const c = dictHit(CLUB_CN, item.club) || item.club;
-  const l = dictHit(LEAGUE_CN, item.league) || item.league;
-  const n = dictHit(NATION_CN, item.nation) || item.nation;
-  return [c, l, n].filter(Boolean).join(" · ");
+  return [trClub(item.club), trLeague(item.league), dictHit(NATION_CN, item.nation) || item.nation].filter(Boolean).join(" · ");
 }
-
 function trSbcReq(text) {
   let s = String(text || "");
   [
@@ -1537,7 +1603,6 @@ function enqueueTr(text, prefix, cb) {
   trQueue.push({ text, k, cb });
   if (!trRunning) runTrQueue();
 }
-
 async function runTrQueue() {
   trRunning = true;
   while (trQueue.length) {
@@ -1561,38 +1626,138 @@ async function runTrQueue() {
   }
   trRunning = false;
 }
-
 function hydrateTr(root) {
   if (!state.cfg.autoTranslate || !root) return;
   root.querySelectorAll("[data-tr]").forEach((el) => {
-    const src = el.dataset.tr;
-    const pre = el.dataset.trp || "t:";
+    const src = el.dataset.tr, pre = el.dataset.trp || "t:";
     enqueueTr(src, pre, (zh) => {
       if (!document.body.contains(el)) return;
-      if (el.dataset.trm === "inline") {
-        el.innerHTML = `${esc(zh)} <span class="en-inline">${esc(src)}</span>`;
-      } else {
-        el.textContent = zh;
-      }
+      if (el.dataset.trm === "inline") el.innerHTML = `${esc(zh)} <span class="en-inline">${esc(src)}</span>`;
+      else el.textContent = zh;
     });
   });
 }
 
-// ==================== 球员头像 6 级兜底 ====================
+// ==================== 核心：FUTBIN 级卡壳主题引擎 + 动态图兜底 ====================
+function resolveCardTheme(item) {
+  const v = norm(item.version || item.raw?.rarity || "");
+  const r = Number(item.rating) || 0;
+
+  if (v.includes("icon")) return { bg: "bg-icon", bd: "bd-icon", lightInk: true, pattern: "rays", accent: "#fef3c7", badge: "ICON 传奇" };
+  if (v.includes("hero")) return { bg: "bg-hero", bd: "bd-hero", lightInk: false, pattern: "burst", accent: "#fde047", badge: "HERO 英雄" };
+  if (v.includes("toty") || v.includes("team of the year")) return { bg: "bg-toty", bd: "bd-toty", lightInk: false, pattern: "facets", accent: "#fef08a", badge: "TOTY 年度最佳" };
+  if (v.includes("tots") || v.includes("team of the season")) return { bg: "bg-tots", bd: "bd-tots", lightInk: false, pattern: "facets", accent: "#fde047", badge: "TOTS 赛季最佳" };
+  if (v.includes("totw") || v.includes("team of the week") || v.includes("inform")) return { bg: "bg-totw", bd: "bd-totw", lightInk: false, pattern: "shards", accent: "#fde68a", badge: "TOTW 周黑" };
+  if (v.includes("potm") || v.includes("player of the month")) return { bg: "bg-potm", bd: "bd-potm", lightInk: false, pattern: "facets", accent: "#f5d0fe", badge: "POTM 月最佳" };
+  if (v.includes("rttk") || v.includes("rttf") || v.includes("ucl") || v.includes("champions")) return { bg: "bg-rttk", bd: "bd-rttk", lightInk: false, pattern: "stars", accent: "#7dd3fc", badge: item.versionCn };
+  if (v.includes("evo")) return { bg: "bg-evo", bd: "bd-evo", lightInk: false, pattern: "shards", accent: "#6ee7b7", badge: "EVO 进化" };
+  if (v.includes("winter") || v.includes("wildcard")) return { bg: "bg-winter", bd: "bd-winter", lightInk: false, pattern: "facets", accent: "#bae6fd", badge: "冬季百搭" };
+  if (v.includes("thunder") || v.includes("rush") || v.includes("trailblazer") || v.includes("showdown")) return { bg: "bg-thunder", bd: "bd-thunder", lightInk: false, pattern: "shards", accent: "#fcd34d", badge: item.versionCn };
+  if (v.includes("future") || v.includes("birthday") || v.includes("futties") || v.includes("dream")) return { bg: "bg-future", bd: "bd-future", lightInk: false, pattern: "burst", accent: "#fef08a", badge: item.versionCn };
+  if (item.special || (v && !v.includes("gold") && !v.includes("silver") && !v.includes("bronze") && v !== "rare" && v !== "common")) {
+    return { bg: "bg-special", bd: "bd-special", lightInk: false, pattern: "facets", accent: "#7dd3fc", badge: item.versionCn || "特殊卡" };
+  }
+  if (r >= 75) {
+    const common = v.includes("common");
+    return { bg: common ? "bg-gold-common" : "bg-gold-rare", bd: "bd-gold-rare", lightInk: true, pattern: common ? "none" : "facets", accent: "#fef3c7", badge: common ? "普通金" : "稀有金" };
+  }
+  if (r >= 65) {
+    return { bg: "bg-silver", bd: "bd-silver", lightInk: true, pattern: v.includes("common") ? "none" : "facets", accent: "#f8fafc", badge: "银卡" };
+  }
+  return { bg: "bg-bronze", bd: "bd-gold-rare", lightInk: true, pattern: "none", accent: "#fde68a", badge: "铜卡" };
+}
+
+function renderCardShellSvg(theme) {
+  let patternSvg = "";
+  if (theme.pattern === "facets") {
+    patternSvg = `
+      <polygon points="110,12 204,115 110,185 16,115" fill="#ffffff" fill-opacity="0.08"/>
+      <polygon points="16,45 110,115 16,200" fill="#000000" fill-opacity="0.09"/>
+      <polygon points="204,45 110,115 204,200" fill="#ffffff" fill-opacity="0.06"/>
+    `;
+  } else if (theme.pattern === "shards") {
+    patternSvg = `
+      <polygon points="20,45 195,95 195,120 20,75" fill="#facc15" fill-opacity="0.14"/>
+      <polygon points="35,170 200,125 200,145 35,195" fill="#ffffff" fill-opacity="0.08"/>
+      <polygon points="110,12 150,150 70,150" fill="#ffffff" fill-opacity="0.05"/>
+    `;
+  } else if (theme.pattern === "rays") {
+    patternSvg = `
+      <polygon points="110,140 30,22 72,14" fill="#ffffff" fill-opacity="0.32"/>
+      <polygon points="110,140 148,14 190,22" fill="#ffffff" fill-opacity="0.32"/>
+      <polygon points="110,140 16,95 16,145" fill="#ffffff" fill-opacity="0.22"/>
+      <polygon points="110,140 204,95 204,145" fill="#ffffff" fill-opacity="0.22"/>
+    `;
+  } else if (theme.pattern === "burst") {
+    patternSvg = `
+      <circle cx="130" cy="112" r="76" fill="#ec4899" fill-opacity="0.18"/>
+      <circle cx="95" cy="128" r="56" fill="#38bdf8" fill-opacity="0.16"/>
+      <polygon points="16,195 204,145 204,175 16,220" fill="#facc15" fill-opacity="0.14"/>
+    `;
+  } else if (theme.pattern === "stars") {
+    patternSvg = `
+      <circle cx="46" cy="52" r="2.5" fill="#7dd3fc" fill-opacity="0.7"/>
+      <circle cx="174" cy="48" r="2.2" fill="#7dd3fc" fill-opacity="0.7"/>
+      <circle cx="188" cy="126" r="2.8" fill="#ffffff" fill-opacity="0.5"/>
+      <polygon points="110,16 196,120 110,206 24,120" fill="#38bdf8" fill-opacity="0.08"/>
+    `;
+  }
+
+  return `
+    <svg class="fut-shell-svg" viewBox="0 0 220 316" preserveAspectRatio="none" aria-hidden="true">
+      <!-- 主盾牌轮廓 -->
+      <path d="M 110 8 C 145 8, 179 16, 198 31 L 204 44 L 204 220 C 204 259, 162 288, 110 307 C 58 288, 16 259, 16 220 L 16 44 L 22 31 C 41 16, 75 8, 110 8 Z"
+            fill="url(#${theme.bg})" stroke="url(#${theme.bd})" stroke-width="5.5"/>
+      <!-- 内部纹饰层 -->
+      ${patternSvg}
+      <!-- 金属斜向反光 -->
+      <path d="M 110 13 C 143 13, 174 20, 193 34 L 198 45 L 198 218 C 198 254, 159 282, 110 300 C 61 282, 22 254, 22 218 L 22 45 L 27 34 C 46 20, 77 13, 110 13 Z"
+            fill="url(#card-sheen)" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1.2"/>
+      <!-- 顶部皇冠折线 -->
+      <path d="M 78 13 L 110 21 L 142 13" fill="none" stroke="url(#${theme.bd})" stroke-width="2.2" stroke-opacity="0.85"/>
+      <!-- 中下部装饰护板 -->
+      <path d="M 24 192 L 196 192 L 196 220 C 196 253, 158 280, 110 298 C 62 280, 24 253, 24 220 Z"
+            fill="#000000" fill-opacity="${theme.lightInk ? "0.08" : "0.28"}"/>
+    </svg>
+  `;
+}
+
+function getFullCardImgUrl(raw) {
+  if (!raw || typeof raw !== "object") return "";
+  const u = raw.card_image || raw.card_url || raw.full_card_url || raw.fut_card_url || "";
+  return /^https?:\/\//.test(String(u)) ? String(u) : "";
+}
+
+function extractFaceStats(raw) {
+  if (!raw || typeof raw !== "object") return null;
+  const src = raw.stats || raw.attributes || raw.face_stats || raw;
+  const pac = src.pac ?? src.pace ?? src.div ?? null;
+  const sho = src.sho ?? src.shooting ?? src.han ?? null;
+  const pas = src.pas ?? src.passing ?? src.kic ?? null;
+  const dri = src.dri ?? src.dribbling ?? src.ref ?? null;
+  const def = src.def ?? src.defending ?? src.spd ?? null;
+  const phy = src.phy ?? src.physical ?? src.physicality ?? src.pos_gk ?? null;
+  if ([pac, sho, pas, dri, def, phy].every((v) => v !== null && !Number.isNaN(Number(v)))) {
+    return { pac: Number(pac), sho: Number(sho), pas: Number(pas), dri: Number(dri), def: Number(def), phy: Number(phy) };
+  }
+  return null;
+}
+
 function imgUrls(item) {
   const out = [];
   const raw = item.raw || {};
-  const direct = raw.image || raw.image_url || raw.portrait || raw.avatar;
+  const direct = raw.dynamic_image || raw.image || raw.image_url || raw.portrait || raw.avatar;
   if (direct && /^https?:\/\//.test(direct)) out.push(direct);
 
   const id = String(item.id || "").trim();
   const aid = String(item.asset_id || item.id || "").replace(/\D/g, "");
+  // 特殊卡优先尝试动态动作图 p{id}.png，再退回官方大头照和 SoFIFA 头像
   if (item.special && /^\d+$/.test(id) && id !== aid) {
     out.push(`https://www.ea.com/ea-sports-fc/ultimate-team/web-app/content/27A3C9F1-6B2E-4D7A-8C1F-2E9B5A4D6C7E/2027/fut/items/images/mobile/portraits/p${id}.png`);
+    out.push(`https://www.ea.com/ea-sports-fc/ultimate-team/web-app/content/26E4D4D6-8DBB-4A9A-BD99-9C47D3AA341D/2026/fut/items/images/mobile/portraits/p${id}.png`);
   }
   if (aid) {
     out.push(`https://www.ea.com/ea-sports-fc/ultimate-team/web-app/content/27A3C9F1-6B2E-4D7A-8C1F-2E9B5A4D6C7E/2027/fut/items/images/mobile/portraits/${aid}.png`);
-    out.push(`https://eafc27.content.easports.com/fc/fltOnlineAssets/27A3C9F1-6B2E-4D7A-8C1F-2E9B5A4D6C7E/2027/fut/items/images/mobile/portraits/${aid}.png`);
     out.push(`https://www.ea.com/ea-sports-fc/ultimate-team/web-app/content/26E4D4D6-8DBB-4A9A-BD99-9C47D3AA341D/2026/fut/items/images/mobile/portraits/${aid}.png`);
     out.push(`https://www.ea.com/ea-sports-fc/ultimate-team/web-app/content/25E4CDAE-799B-45BE-B257-667FDCDE8044/2025/fut/items/images/mobile/portraits/${aid}.png`);
     const pad = aid.padStart(6, "0");
@@ -1610,14 +1775,87 @@ window.__fbImgErr = function (img) {
     img.src = list[idx];
   } else {
     img.style.display = "none";
+    const wrap = img.closest(".fut-portrait-wrap");
+    if (wrap) wrap.classList.add("no-img");
   }
 };
 
-function renderImg(item, cls) {
-  if (!state.cfg.showImages) return "";
-  const list = imgUrls(item);
-  if (!list.length) return "";
-  return `<img class="${cls}" src="${esc(list[0])}" data-fb="${esc(list.join("|"))}" data-i="0" loading="lazy" referrerpolicy="no-referrer" onerror="window.__fbImgErr(this)" alt="" />`;
+// 渲染一张完整的 FUTBIN 风格卡面（支持 size: "grid" | "sm" | "lg" | "xs" | "mini"）
+function renderFutCard(item, opts = {}) {
+  const size = opts.size || "grid";
+  const showPrice = opts.showPrice !== false;
+  const theme = resolveCardTheme(item);
+  const fullCardUrl = state.cfg.showImages ? getFullCardImgUrl(item.raw) : "";
+  const urls = state.cfg.showImages ? imgUrls(item) : [];
+  const pMain = getCurPrice(item);
+  const pAlt = getCurPrice(item, altPlat());
+  const clubTxt = trClub(item.club);
+  const leagueTxt = trLeague(item.league);
+  const isGk = item.position === "GK";
+
+  let bottomHtml = "";
+  if (item.faceStats) {
+    const s = item.faceStats;
+    const labels = isGk ? ["DIV", "HAN", "KIC", "REF", "SPD", "POS"] : ["PAC", "SHO", "PAS", "DRI", "DEF", "PHY"];
+    const vals = [s.pac, s.sho, s.pas, s.dri, s.def, s.phy];
+    bottomHtml = `
+      <div class="fut-stats-6">
+        ${labels.map((lb, i) => `<div><div class="fut-st-lbl">${lb}</div><div class="fut-st-val">${vals[i]}</div></div>`).join("")}
+      </div>
+    `;
+  } else {
+    bottomHtml = `
+      <div class="fut-meta-block">
+        <div class="fut-club-line">${esc(clubTxt || item.versionCn || "FC 27 UT")}</div>
+        <div class="fut-league-line">${esc(leagueTxt || dictHit(NATION_CN, item.nation) || item.nation || "Ultimate Team")}</div>
+      </div>
+    `;
+  }
+
+  const sizeCls = size === "grid" ? "" : `size-${size}`;
+  const inkCls = theme.lightInk ? "theme-light-ink" : "";
+  const cnLabel = item.cnName || item.name;
+
+  const cardInner = `
+    <div class="fut-card ${sizeCls} ${inkCls}">
+      ${fullCardUrl ? `<img class="fut-full-img" src="${esc(fullCardUrl)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" alt="" />` : ""}
+      ${renderCardShellSvg(theme)}
+      <div class="fut-inner" style="--c-accent:${theme.accent};">
+        <div class="fut-rarity-ribbon">${esc(theme.badge)}</div>
+        <div class="fut-left-col">
+          <div class="fut-ovr">${item.rating || "--"}</div>
+          <div class="fut-pos">${esc(item.position)}</div>
+          <div class="fut-sep-sm"></div>
+          <div class="fut-flag">${trFlag(item.nation)}</div>
+          <div class="fut-pos-cn">${esc(item.posCn)}</div>
+        </div>
+        <div class="fut-portrait-wrap ${urls.length ? "" : "no-img"}">
+          ${urls.length ? `<img class="fut-portrait-img" src="${esc(urls[0])}" data-fb="${esc(urls.join("|"))}" data-i="0" loading="lazy" referrerpolicy="no-referrer" onerror="window.__fbImgErr(this)" alt="" />` : ""}
+          <svg class="fut-portrait-silhouette" viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="50" cy="34" r="18"/><path d="M18 96 C20 66, 35 56, 50 56 C65 56, 80 66, 82 96 Z"/>
+          </svg>
+        </div>
+        <div class="fut-name-plate">
+          <div class="fut-name-cn" ${item.cnName ? "" : `data-tr="${esc(item.name)}" data-trp="p:"`}>${esc(cnLabel)}</div>
+          ${item.cnName ? `<div class="fut-name-en">${esc(item.name)}</div>` : `<div class="fut-name-en">${esc(item.versionCn)}</div>`}
+          <div class="fut-divider"></div>
+        </div>
+        <div class="fut-bottom-area">${bottomHtml}</div>
+      </div>
+    </div>
+  `;
+
+  if (!showPrice) return cardInner;
+
+  return `
+    <div class="fut-card-wrap" data-item-id="${esc(item.id)}">
+      ${cardInner}
+      <div class="fut-price-pill ${pMain == null ? "empty" : ""}">
+        ${pMain != null ? `<span class="coin-dot"></span><span>${fmtCoins(pMain)}</span>` : `<span>暂无${platLabel(mainPlat())}价</span>`}
+      </div>
+      ${size === "grid" ? `<div class="fut-price-sub">${platLabel(altPlat())} ${pAlt != null ? fmtShortCoins(pAlt) : "暂无"}</div>` : ""}
+    </div>
+  `;
 }
 
 // ==================== API 请求层 ====================
@@ -1627,15 +1865,13 @@ async function apiGet(path, params = {}) {
   Object.entries(params).forEach(([k, v]) => {
     if (v !== undefined && v !== null && String(v).trim() !== "") url.searchParams.set(k, String(v));
   });
-
   const headers = { Accept: "application/json" };
   if (state.cfg.apiKey && state.cfg.apiKey.trim()) headers["Authorization"] = `Bearer ${state.cfg.apiKey.trim()}`;
 
   let timer;
   const timeout = new Promise((_, rej) => {
-    timer = setTimeout(() => rej(new Error("请求超时（15秒）。国内直连 futmcp.com 较慢时可开代理或在「设置」中填入 Cloudflare Worker 地址。")), 15000);
+    timer = setTimeout(() => rej(new Error("请求超时（15秒）。国内直连 futmcp.com 较慢时可开代理或在「设置」填入 Cloudflare Worker 地址。")), 15000);
   });
-
   try {
     const res = await Promise.race([fetch(url.toString(), { method: "GET", headers }), timeout]);
     clearTimeout(timer);
@@ -1669,7 +1905,7 @@ function normItem(raw) {
   const pc = pickPrice(raw, "pc");
   const con = pickPrice(raw, "console");
   const name = raw.name || raw.player_name || "未知球员";
-  const ver = raw.version || (raw.special ? "特殊卡" : "普金");
+  const ver = raw.version || raw.rarity || (raw.special ? "特殊卡" : "普金");
   return {
     id: String(raw.id ?? raw.item_id ?? ""),
     asset_id: raw.asset_id ?? raw.player_id ?? null,
@@ -1684,6 +1920,7 @@ function normItem(raw) {
     club: raw.club || "",
     league: raw.league || "",
     nation: raw.nation || "",
+    faceStats: extractFaceStats(raw),
     pcPrice: pc.price,
     pcReadAt: pc.readAt,
     consolePrice: con.price,
@@ -1691,62 +1928,27 @@ function normItem(raw) {
     raw,
   };
 }
-
-function getCurPrice(item, plat = mainPlat()) {
-  return plat === "pc" ? item.pcPrice : item.consolePrice;
-}
-
-function getCurReadAt(item, plat = mainPlat()) {
-  return plat === "pc" ? item.pcReadAt : item.consoleReadAt;
-}
+function getCurPrice(item, plat = mainPlat()) { return plat === "pc" ? item.pcPrice : item.consolePrice; }
+function getCurReadAt(item, plat = mainPlat()) { return plat === "pc" ? item.pcReadAt : item.consoleReadAt; }
 
 function errCard(msg, retryFn) {
   const id = "r_" + Math.random().toString(36).slice(2, 8);
   setTimeout(() => { const b = document.getElementById(id); if (b) b.addEventListener("click", retryFn); }, 0);
-  return `<div class="err-box"><strong>加载失败</strong><div style="margin:5px 0;">${esc(msg)}</div><button id="${id}" class="btn-ghost">重试</button></div>`;
-}
-
-// ==================== 渲染组件 ====================
-function renderShieldCard(item) {
-  const p = getCurPrice(item);
-  const isIcon = norm(item.version).includes("icon");
-  const cls = isIcon ? "icon" : (item.special ? "special" : "");
-  const labelName = item.cnName || item.name;
-  return `
-    <div class="fut-shield-card ${cls}" data-item-id="${esc(item.id)}">
-      <div class="shield-top">
-        <div class="shield-ovr-col">
-          <div class="shield-ovr">${item.rating || "--"}</div>
-          <div class="shield-pos">${esc(item.posCn)}</div>
-        </div>
-        ${renderImg(item, "shield-img")}
-      </div>
-      <div class="shield-name" ${item.cnName ? "" : `data-tr="${esc(item.name)}" data-trp="p:"`}>${esc(labelName)}</div>
-      <div class="shield-ver">${esc(item.versionCn)}</div>
-      <div class="shield-price">${p != null ? fmtShortCoins(p) : "暂无"}</div>
-    </div>
-  `;
+  return `<div class="err-box" style="grid-column:1/-1;"><strong>加载失败</strong><div style="margin:5px 0;">${esc(msg)}</div><button id="${id}" class="btn-ghost">重试</button></div>`;
 }
 
 function renderPlayerRow(item) {
   const mp = mainPlat(), ap = altPlat();
-  const pMain = getCurPrice(item, mp);
-  const pAlt = getCurPrice(item, ap);
-  const cls = item.special ? "special" : (item.rating < 75 ? "silver" : "");
+  const pMain = getCurPrice(item, mp), pAlt = getCurPrice(item, ap);
   const nameHtml = item.cnName
     ? `${esc(item.cnName)} <span class="en-inline">${esc(item.name)}</span>`
     : `<span data-tr="${esc(item.name)}" data-trp="p:" data-trm="inline">${esc(item.name)}</span>`;
-
   return `
     <div class="player-row" data-item-id="${esc(item.id)}">
-      <div class="mini-shield ${cls}">
-        ${renderImg(item, "mini-shield-img")}
-        <div class="mini-ovr">${item.rating || "--"}</div>
-        <div class="mini-pos">${esc(item.posCn)}</div>
-      </div>
+      ${renderFutCard(item, { size: "mini", showPrice: false })}
       <div class="row-info">
         <div class="row-name">${nameHtml}</div>
-        <div class="row-meta">${esc(trMeta(item) || "EA FC 27 Ultimate Team")}</div>
+        <div class="row-meta">${trFlag(item.nation)} ${esc(trMeta(item) || "EA FC 27 Ultimate Team")}</div>
         <span class="ver-pill">${esc(item.versionCn)}</span>
       </div>
       <div class="row-price-col">
@@ -1770,7 +1972,7 @@ function bindItems(container, items) {
   });
 }
 
-// ==================== TAB 1: 首页（热榜 + 狗粮表 + 今日更新） ====================
+// ==================== TAB 1: 首页 ====================
 async function loadHome() {
   state.loaded.home = true;
   loadHomePopular();
@@ -1780,14 +1982,14 @@ async function loadHome() {
 
 async function loadHomePopular() {
   const box = document.getElementById("homePopularRow");
-  box.innerHTML = `<div class="empty-box" style="width:100%;">加载热门球星...</div>`;
+  box.innerHTML = `<div class="empty-box" style="width:100%;">加载热门球星卡面...</div>`;
   try {
     const res = await apiGet("/v1/items", {
       rating_min: 89, price_platform: mainPlat(), price_min: 20000, sort: "price_desc", limit: 15,
     });
     const items = (Array.isArray(res) ? res : (res.items || [])).map(normItem);
     if (!items.length) { box.innerHTML = `<div class="empty-box" style="width:100%;">暂无热门球员数据</div>`; return; }
-    box.innerHTML = items.map(renderShieldCard).join("");
+    box.innerHTML = items.map((it) => renderFutCard(it, { size: "sm", showPrice: true })).join("");
     bindItems(box, items);
     hydrateTr(box);
   } catch (e) {
@@ -1798,36 +2000,26 @@ async function loadHomePopular() {
 async function loadFodderBoard() {
   const ratings = [83, 84, 85, 86, 87, 88, 89, 90];
   ratings.forEach((r) => {
-    const pEl = document.getElementById(`fp-${r}`);
-    const nEl = document.getElementById(`fn-${r}`);
+    const pEl = document.getElementById(`fp-${r}`), nEl = document.getElementById(`fn-${r}`);
     if (pEl) pEl.textContent = "...";
     if (nEl) nEl.textContent = "更新中";
   });
-
-  // 错峰并发拉取各评分最便宜 1 张卡，既快又省配额
   await Promise.all(ratings.map(async (r) => {
     try {
       const res = await apiGet("/v1/items", {
         rating_min: r, rating_max: r, price_platform: mainPlat(), price_min: 1, sort: "price_asc", limit: 1,
       });
       const first = (Array.isArray(res) ? res : (res.items || []))[0];
-      const pEl = document.getElementById(`fp-${r}`);
-      const nEl = document.getElementById(`fn-${r}`);
+      const pEl = document.getElementById(`fp-${r}`), nEl = document.getElementById(`fn-${r}`);
       if (first) {
-        const it = normItem(first);
-        const p = getCurPrice(it);
+        const it = normItem(first), p = getCurPrice(it);
         pEl.textContent = p != null ? fmtShortCoins(p) : "暂无";
         nEl.textContent = it.cnName || it.name;
-      } else {
-        pEl.textContent = "暂无";
-        nEl.textContent = "点击查看";
-      }
+      } else { pEl.textContent = "暂无"; nEl.textContent = "点击查看"; }
     } catch {
-      const pEl = document.getElementById(`fp-${r}`);
-      if (pEl) pEl.textContent = "重试";
+      const pEl = document.getElementById(`fp-${r}`); if (pEl) pEl.textContent = "重试";
     }
   }));
-  state.loaded.fodder = true;
 }
 
 async function loadHomeNewFeed() {
@@ -1838,13 +2030,11 @@ async function loadHomeNewFeed() {
     const evs = (res.events || res.new_events || res.new?.events || []).slice(0, 3);
     const sbcs = (res.sbcs || res.sbc_sets || res.new_sbcs || res.new?.sbcs || []).slice(0, 4);
     const endSbcs = (res.ending_sbcs || res.ending_sbc_sets || res.ending?.sbcs || []).slice(0, 2);
-
     let html = "";
     evs.forEach((ev) => { html += renderEventCard(ev, "新活动", "tag-new"); });
     sbcs.forEach((s) => { html += renderSbcCard(s, "新SBC", "tag-new"); });
     endSbcs.forEach((s) => { html += renderSbcCard(s, "快截止", "tag-end"); });
     if (!html) html = `<div class="empty-box">近 48 小时暂无新活动或新 SBC，点下方「SBC/更新」查看全部进行中内容。</div>`;
-
     box.innerHTML = html;
     bindEventClicks(box);
     hydrateTr(box);
@@ -1853,27 +2043,42 @@ async function loadHomeNewFeed() {
   }
 }
 
-// ==================== TAB 2: 球员数据库 ====================
+// ==================== TAB 2: 球员卡面库 ====================
+function renderDbItems(items) {
+  const listEl = document.getElementById("dbList");
+  if (!items.length) {
+    listEl.className = "";
+    listEl.innerHTML = `<div class="empty-box">没找到匹配球员，试试搜中文名（如 姆巴佩、大罗、小熊）或缩短英文姓氏。</div>`;
+    return;
+  }
+  if (state.cfg.dbViewMode === "list") {
+    listEl.className = "card-list";
+    listEl.innerHTML = items.map(renderPlayerRow).join("");
+  } else {
+    listEl.className = "card-grid-2";
+    listEl.innerHTML = items.map((it) => `<div class="grid-tile">${renderFutCard(it, { size: "grid", showPrice: true })}</div>`).join("");
+  }
+  bindItems(listEl, items);
+  hydrateTr(listEl);
+}
+
 async function fetchDb(params, label) {
   const listEl = document.getElementById("dbList");
   const metaEl = document.getElementById("dbMeta");
-  listEl.innerHTML = `<div class="empty-box">正在查询 ${platLabel(mainPlat())} 实时行情...</div>`;
+  listEl.className = "";
+  listEl.innerHTML = `<div class="empty-box">正在拉取 ${platLabel(mainPlat())} 球员卡面...</div>`;
   state.lastDbQuery = { params, label };
   state.loaded.players = true;
 
   try {
     const res = await apiGet("/v1/items", params);
     const items = (Array.isArray(res) ? res : (res.items || [])).map(normItem);
+    state.lastDbItems = items;
     const obs = res.observed_at ? fmtAgo(res.observed_at) : "实时";
-    metaEl.innerHTML = `<span>${esc(label)}（${items.length} 条）</span><span>${obs}${res.stale ? " · ⚠数据较旧" : ""}</span>`;
-    if (!items.length) {
-      listEl.innerHTML = `<div class="empty-box">没找到匹配球员，试试搜中文名（如 姆巴佩、大罗、小熊）或缩短英文姓氏。</div>`;
-      return;
-    }
-    listEl.innerHTML = items.map(renderPlayerRow).join("");
-    bindItems(listEl, items);
-    hydrateTr(listEl);
+    metaEl.textContent = `${label}（${items.length} 张 · ${obs}）`;
+    renderDbItems(items);
   } catch (e) {
+    listEl.className = "";
     listEl.innerHTML = errCard(e.message, () => fetchDb(params, label));
   }
 }
@@ -1892,20 +2097,15 @@ async function runDbSearch(overrideRaw) {
     toast(`正在匹配「${raw}」...`);
     q = await resolveCnQuery(raw);
   }
-
-  const params = { price_platform: mainPlat(), sort, limit: 35 };
+  const params = { price_platform: mainPlat(), sort, limit: 36 };
   if (q) params.q = q;
   else { params.price_min = 1; if (!rating) params.rating_min = 84; }
-
-  if (rating) {
-    const [a, b] = rating.split("-");
-    params.rating_min = a; params.rating_max = b;
-  }
+  if (rating) { const [a, b] = rating.split("-"); params.rating_min = a; params.rating_max = b; }
   if (pos) params.position = pos;
   if (sort.startsWith("price_")) params.price_min = 1;
 
   document.querySelectorAll("#dbPresetChips .chip").forEach((c) => c.classList.remove("active"));
-  const label = raw ? (raw !== q ? `搜索「${raw} → ${q}」` : `搜索「${raw}」`) : "球员库筛选";
+  const label = raw ? (raw !== q ? `搜索「${raw} → ${q}」` : `搜索「${raw}」`) : "卡面筛选";
   fetchDb(params, label);
 }
 
@@ -1913,15 +2113,14 @@ function runDbPreset(preset) {
   document.getElementById("dbSearchInput").value = "";
   document.getElementById("dbPosition").value = "";
   document.getElementById("dbRating").value = "";
-
   if (preset === "top") {
     document.getElementById("dbSort").value = "price_desc";
-    fetchDb({ rating_min: 88, price_platform: mainPlat(), price_min: 10000, sort: "price_desc", limit: 35 }, "88+ 热门顶星");
+    fetchDb({ rating_min: 88, price_platform: mainPlat(), price_min: 10000, sort: "price_desc", limit: 36 }, "88+ 热门顶星");
     return;
   }
   if (preset === "special") {
     document.getElementById("dbSort").value = "price_desc";
-    fetchDb({ special: true, rating_min: 85, price_platform: mainPlat(), price_min: 10000, sort: "price_desc", limit: 35 }, "热门特殊卡");
+    fetchDb({ special: true, rating_min: 85, price_platform: mainPlat(), price_min: 10000, sort: "price_desc", limit: 36 }, "热门特殊卡");
     return;
   }
   const m = preset.match(/^fodder(\d+)$/);
@@ -1929,11 +2128,11 @@ function runDbPreset(preset) {
     const r = Number(m[1]);
     document.getElementById("dbSort").value = "price_asc";
     document.getElementById("dbRating").value = `${r}-${r}`;
-    fetchDb({ rating_min: r, rating_max: r, price_platform: mainPlat(), price_min: 1, sort: "price_asc", limit: 25 }, `最便宜 ${r} 评分狗粮`);
+    fetchDb({ rating_min: r, rating_max: r, price_platform: mainPlat(), price_min: 1, sort: "price_asc", limit: 24 }, `最便宜 ${r} 评分狗粮`);
   }
 }
 
-// ==================== TAB 3: SBC & 每日更新 ====================
+// ==================== TAB 3: SBC & 活动 ====================
 function renderEventCard(ev, pill, cls) {
   const id = ev.id ?? ev.event_id ?? "";
   const title = ev.name || ev.title || `活动 #${id}`;
@@ -1942,7 +2141,6 @@ function renderEventCard(ev, pill, cls) {
   const cnt = ev.item_count;
   const cntNum = typeof cnt === "object" ? (cnt?.[mainPlat()] ?? cnt?.pc ?? cnt?.console) : cnt;
   const cached = state.trCache["e:" + title];
-
   return `
     <div class="feed-card clickable-ev" data-ev-id="${esc(id)}" data-ev-title="${esc(cached || title)}">
       <div class="feed-top">
@@ -1952,7 +2150,7 @@ function renderEventCard(ev, pill, cls) {
         </div>
         <span class="tag-pill ${cls}">${esc(pill)}</span>
       </div>
-      <div class="feed-sub">${kind ? esc(kind) + " · " : ""}${fmtLeft(end)}${cntNum != null ? ` · 共 ${cntNum} 张卡` : ""}</div>
+      <div class="feed-sub">${kind ? esc(kind) + " · " : ""}${fmtLeft(end)}${cntNum != null ? ` · 共 ${cntNum} 张卡（点开看全卡面）` : ""}</div>
     </div>
   `;
 }
@@ -1985,7 +2183,6 @@ function renderSbcCard(s, pill, cls) {
       </details>
     `;
   }
-
   return `
     <div class="feed-card">
       <div class="feed-top">
@@ -2005,38 +2202,30 @@ function renderSbcCard(s, pill, cls) {
 }
 
 async function loadNewTab() {
-  const list = document.getElementById("newList");
-  const meta = document.getElementById("newMeta");
+  const list = document.getElementById("newList"), meta = document.getElementById("newMeta");
   list.innerHTML = `<div class="empty-box">正在拉取近 48 小时上新与截止内容...</div>`;
   try {
     const res = await apiGet("/v1/new");
     state.loaded.new = true;
     meta.innerHTML = `<span>近 48 小时上新 & 48 小时内截止</span><span>${fmtAgo(res.observed_at || res.until) || "刚刚"}</span>`;
-
     const nEv = res.events || res.new_events || res.new?.events || [];
     const nSbc = res.sbcs || res.sbc_sets || res.new_sbcs || res.new?.sbcs || [];
     const eSbc = res.ending_sbcs || res.ending_sbc_sets || res.ending?.sbcs || [];
     const eEv = res.ending_events || res.ending?.events || [];
-
     let html = "";
     if (nEv.length) html += `<div class="sec-head"><div class="sec-title">新上线活动 / 进化 (${nEv.length})</div></div>` + nEv.map((x) => renderEventCard(x, "上新", "tag-new")).join("");
     if (nSbc.length) html += `<div class="sec-head"><div class="sec-title">新上线 SBC (${nSbc.length})</div></div>` + nSbc.map((x) => renderSbcCard(x, "新SBC", "tag-new")).join("");
     if (eSbc.length) html += `<div class="sec-head"><div class="sec-title">即将截止 SBC (${eSbc.length})</div></div>` + eSbc.map((x) => renderSbcCard(x, "快截止", "tag-end")).join("");
     if (eEv.length) html += `<div class="sec-head"><div class="sec-title">即将截止活动 (${eEv.length})</div></div>` + eEv.map((x) => renderEventCard(x, "快截止", "tag-end")).join("");
-
     if (!html) html = `<div class="empty-box">最近 48 小时暂无新上线的活动或即将截止内容。</div>`;
     html += `<details class="raw-details"><summary>查看 /v1/new 原始 JSON</summary><pre class="debug-pre">${esc(JSON.stringify(res, null, 2))}</pre></details>`;
     list.innerHTML = html;
-    bindEventClicks(list);
-    hydrateTr(list);
-  } catch (e) {
-    list.innerHTML = errCard(e.message, loadNewTab);
-  }
+    bindEventClicks(list); hydrateTr(list);
+  } catch (e) { list.innerHTML = errCard(e.message, loadNewTab); }
 }
 
 async function loadSbcsTab(q = "") {
-  const list = document.getElementById("sbcList");
-  const meta = document.getElementById("sbcMeta");
+  const list = document.getElementById("sbcList"), meta = document.getElementById("sbcMeta");
   list.innerHTML = `<div class="empty-box">正在加载进行中 SBC...</div>`;
   try {
     const res = await apiGet("/v1/sbcs", q ? { q } : {});
@@ -2046,78 +2235,57 @@ async function loadSbcsTab(q = "") {
     if (!sets.length) { list.innerHTML = `<div class="empty-box">没有匹配的进行中 SBC。</div>`; return; }
     list.innerHTML = sets.map((s) => renderSbcCard(s, s.repeatable ? "可重复" : "进行中", "tag-info")).join("");
     hydrateTr(list);
-  } catch (e) {
-    list.innerHTML = errCard(e.message, () => loadSbcsTab(q));
-  }
+  } catch (e) { list.innerHTML = errCard(e.message, () => loadSbcsTab(q)); }
 }
 
 async function loadEventsTab() {
-  const list = document.getElementById("eventsList");
-  const meta = document.getElementById("eventsMeta");
+  const list = document.getElementById("eventsList"), meta = document.getElementById("eventsMeta");
   list.innerHTML = `<div class="empty-box">正在加载活动与进化...</div>`;
   try {
     const res = await apiGet("/v1/events");
     state.loaded.events = true;
     const evs = Array.isArray(res) ? res : (res.events || res.data || []);
-    meta.innerHTML = `<span>共 ${evs.length} 个活动（点击看包含球员实时价）</span>`;
+    meta.innerHTML = `<span>共 ${evs.length} 个活动（点击看该活动全卡面）</span>`;
     if (!evs.length) { list.innerHTML = `<div class="empty-box">暂无活动数据。</div>`; return; }
     list.innerHTML = evs.map((ev) => renderEventCard(ev, trVer(ev.kind || ev.type, true) || "活动", "tag-info")).join("");
-    bindEventClicks(list);
-    hydrateTr(list);
-  } catch (e) {
-    list.innerHTML = errCard(e.message, loadEventsTab);
-  }
+    bindEventClicks(list); hydrateTr(list);
+  } catch (e) { list.innerHTML = errCard(e.message, loadEventsTab); }
 }
 
 function bindEventClicks(root) {
   root.querySelectorAll(".clickable-ev").forEach((el) => {
-    el.addEventListener("click", () => {
-      if (el.dataset.evId) openEventModal(el.dataset.evId, el.dataset.evTitle);
-    });
+    el.addEventListener("click", () => { if (el.dataset.evId) openEventModal(el.dataset.evId, el.dataset.evTitle); });
   });
 }
 
 async function openEventModal(id, title) {
   document.getElementById("evModalTitle").textContent = title || "活动卡池";
-  document.getElementById("evModalSub").textContent = `按 ${platLabel(mainPlat())} 价格从高到低排列`;
+  document.getElementById("evModalSub").textContent = `按 ${platLabel(mainPlat())} 价格从高到低展示全卡面`;
   const box = document.getElementById("evModalList");
-  box.innerHTML = `<div class="empty-box">正在加载该活动球员价格...</div>`;
+  box.innerHTML = `<div class="empty-box" style="grid-column:1/-1;">正在加载该活动球员卡面...</div>`;
   document.getElementById("eventModal").classList.remove("hidden");
-
   try {
-    const res = await apiGet(`/v1/events/${encodeURIComponent(id)}`, {
-      price_platform: mainPlat(), sort: "price_desc", limit: 50,
-    });
+    const res = await apiGet(`/v1/events/${encodeURIComponent(id)}`, { price_platform: mainPlat(), sort: "price_desc", limit: 50 });
     const items = (res.items || []).map(normItem);
-    if (!items.length) { box.innerHTML = `<div class="empty-box">该活动暂未关联可交易球员卡。</div>`; return; }
-    box.innerHTML = items.map(renderPlayerRow).join("");
-    bindItems(box, items);
-    hydrateTr(box);
-  } catch (e) {
-    box.innerHTML = errCard(e.message, () => openEventModal(id, title));
-  }
+    if (!items.length) { box.innerHTML = `<div class="empty-box" style="grid-column:1/-1;">该活动暂未关联可交易球员卡。</div>`; return; }
+    box.innerHTML = items.map((it) => `<div class="grid-tile">${renderFutCard(it, { size: "grid", showPrice: true })}</div>`).join("");
+    bindItems(box, items); hydrateTr(box);
+  } catch (e) { box.innerHTML = errCard(e.message, () => openEventModal(id, title)); }
 }
 
-// ==================== FUTBIN 级球员详情抽屉（全版本 + 走势 + 挂单成交） ====================
+// ==================== 球员详情全卡面抽屉 ====================
 function openPlayerModal(item, focusWatch = false) {
   state.modalItem = item;
   const mp = mainPlat(), ap = altPlat();
-  const pMain = getCurPrice(item, mp);
-  const pAlt = getCurPrice(item, ap);
-  const ra = getCurReadAt(item, mp);
+  const pMain = getCurPrice(item, mp), pAlt = getCurPrice(item, ap), ra = getCurReadAt(item, mp);
 
   const dispName = item.cnName ? `${item.cnName} (${item.name})` : item.name;
   document.getElementById("mName").textContent = `${item.rating} ${dispName}`;
   document.getElementById("mSub").textContent = [item.posCn, item.versionCn, trMeta(item)].filter(Boolean).join(" · ");
 
-  const cls = item.special ? "special" : (item.rating < 75 ? "silver" : "");
-  document.getElementById("mAvatarSlot").innerHTML = `
-    <div class="mini-shield ${cls}">
-      ${renderImg(item, "mini-shield-img")}
-      <div class="mini-ovr">${item.rating || "--"}</div>
-      <div class="mini-pos">${esc(item.posCn)}</div>
-    </div>
-  `;
+  // 居中渲染大号完整 FUT 卡面
+  document.getElementById("mHeroCardSlot").innerHTML = renderFutCard(item, { size: "lg", showPrice: false });
+  document.getElementById("mHeroCardNote").textContent = `${item.versionCn} · ${trFlag(item.nation)} ${trMeta(item) || "EA SPORTS FC 27"}`;
 
   document.getElementById("mMainPlatLbl").textContent = `${platLabel(mp)} 实时最低一口价`;
   document.getElementById("mMainPrice").textContent = pMain != null ? `${fmtCoins(pMain)} 金币` : "暂无报价";
@@ -2128,7 +2296,6 @@ function openPlayerModal(item, focusWatch = false) {
   document.getElementById("mChartTitle").textContent = `${platLabel(mp)} 价格走势`;
   document.getElementById("mRawJson").textContent = JSON.stringify(item.raw, null, 2);
 
-  // 预填盯盘表单
   const ex = state.portfolio.find((x) => x.id === item.id);
   document.getElementById("wBuy").value = ex ? ex.buyPrice : (pMain || "");
   document.getElementById("wQty").value = ex ? ex.qty : 1;
@@ -2139,16 +2306,12 @@ function openPlayerModal(item, focusWatch = false) {
   document.querySelectorAll("[data-trade-tab]").forEach((b) => b.classList.toggle("active", b.dataset.tradeTab === "trades"));
   state.modalTradeTab = "trades";
 
-  // 并发拉取：全版本、24H走势、实时挂单
   loadAllVersions(item);
   loadHistory(item.id, 24);
   loadTradesOrSales(item.id, "trades");
 
   if (focusWatch) {
-    setTimeout(() => {
-      document.getElementById("mWatchPanel").scrollIntoView({ behavior: "smooth" });
-      document.getElementById("wBuy").focus();
-    }, 220);
+    setTimeout(() => { document.getElementById("mWatchPanel").scrollIntoView({ behavior: "smooth" }); document.getElementById("wBuy").focus(); }, 220);
   }
 }
 
@@ -2156,25 +2319,22 @@ async function loadAllVersions(item) {
   const wrap = document.getElementById("mVersionsWrap");
   const strip = document.getElementById("mVersionsStrip");
   if (!item.asset_id) { wrap.classList.add("hidden"); return; }
-
   try {
     const res = await apiGet(`/v1/players/${encodeURIComponent(item.asset_id)}/items`);
     const list = (Array.isArray(res) ? res : (res.items || [])).map(normItem);
     if (list.length <= 1) { wrap.classList.add("hidden"); return; }
-
     list.sort((a, b) => b.rating - a.rating);
     wrap.classList.remove("hidden");
     strip.innerHTML = list.map((v) => {
       const p = getCurPrice(v);
       return `
         <div class="ver-chip ${v.id === item.id ? "active" : ""}" data-ver-id="${esc(v.id)}">
-          <div class="ver-chip-ovr">${v.rating}</div>
+          ${renderFutCard(v, { size: "mini", showPrice: false })}
           <div class="ver-chip-name">${esc(v.versionCn)}</div>
           <div class="ver-chip-p">${p != null ? fmtShortCoins(p) : "暂无"}</div>
         </div>
       `;
     }).join("");
-
     const vMap = new Map(list.map((v) => [v.id, v]));
     strip.querySelectorAll("[data-ver-id]").forEach((el) => {
       el.addEventListener("click", () => {
@@ -2182,48 +2342,35 @@ async function loadAllVersions(item) {
         if (target && target.id !== state.modalItem?.id) openPlayerModal(target, false);
       });
     });
-  } catch {
-    wrap.classList.add("hidden");
-  }
+  } catch { wrap.classList.add("hidden"); }
 }
 
 async function loadHistory(id, hours = 24) {
-  const box = document.getElementById("mChartBox");
-  const stats = document.getElementById("mChartStats");
-  box.innerHTML = `<div class="empty-box plain">加载 ${hours} 小时走势...</div>`;
-  stats.innerHTML = "";
+  const box = document.getElementById("mChartBox"), stats = document.getElementById("mChartStats");
+  box.innerHTML = `<div class="empty-box plain">加载 ${hours} 小时走势...</div>`; stats.innerHTML = "";
   try {
     const res = await apiGet(`/v1/items/${encodeURIComponent(id)}/prices`, { hours });
     const pObj = res[mainPlat()] || res.prices?.[mainPlat()] || res.series?.[mainPlat()] || res.points || [];
     const arr = Array.isArray(pObj) ? pObj : (pObj.points || pObj.history || []);
     const pts = arr.map((pt) => Array.isArray(pt) ? { t: Number(pt[0]), p: Number(pt[1]) } : { t: Number(pt.time ?? pt.timestamp ?? pt.t ?? 0), p: Number(pt.price ?? pt.p ?? pt.value ?? 0) }).filter((x) => x.p > 0);
+    if (pts.length < 2) { box.innerHTML = `<div class="empty-box plain">近 ${hours} 小时行情点位不足，暂无法绘线。</div>`; return; }
 
-    if (pts.length < 2) {
-      box.innerHTML = `<div class="empty-box plain">近 ${hours} 小时行情点位不足，暂无法绘线。</div>`;
-      return;
-    }
-
-    const ps = pts.map((x) => x.p);
-    const minP = Math.min(...ps), maxP = Math.max(...ps);
+    const ps = pts.map((x) => x.p), minP = Math.min(...ps), maxP = Math.max(...ps);
     const firstP = ps[0], lastP = ps[ps.length - 1];
     const pct = firstP > 0 ? (((lastP - firstP) / firstP) * 100).toFixed(1) : "0.0";
-
     const w = 320, h = 130, px = 8, py = 14, span = Math.max(1, maxP - minP);
     const coords = pts.map((pt, i) => `${(px + (i / (pts.length - 1)) * (w - px * 2)).toFixed(1)},${(h - py - ((pt.p - minP) / span) * (h - py * 2)).toFixed(1)}`);
     const color = lastP >= firstP ? "#00d48a" : "#ef4444";
     const poly = `${px},${h - py} ${coords.join(" ")} ${w - px},${h - py}`;
-
     box.innerHTML = `
       <svg viewBox="0 0 ${w} ${h}" width="100%" height="130" preserveAspectRatio="none">
-        <defs><linearGradient id="fbGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${color}" stop-opacity="0.32"/><stop offset="100%" stop-color="${color}" stop-opacity="0"/></linearGradient></defs>
-        <polygon points="${poly}" fill="url(#fbGrad)"/>
+        <defs><linearGradient id="fbChartGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${color}" stop-opacity="0.32"/><stop offset="100%" stop-color="${color}" stop-opacity="0"/></linearGradient></defs>
+        <polygon points="${poly}" fill="url(#fbChartGrad)"/>
         <polyline points="${coords.join(" ")}" fill="none" stroke="${color}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
       </svg>
     `;
     stats.innerHTML = `<span>最低 ${fmtCoins(minP)}</span><span>最高 ${fmtCoins(maxP)}</span><span class="${Number(pct) >= 0 ? "pos-green" : "neg-red"}">涨跌 ${Number(pct) >= 0 ? "+" : ""}${pct}%</span>`;
-  } catch (e) {
-    box.innerHTML = `<div class="empty-box plain">走势暂不可用：${esc(e.message)}</div>`;
-  }
+  } catch (e) { box.innerHTML = `<div class="empty-box plain">走势暂不可用：${esc(e.message)}</div>`; }
 }
 
 async function loadTradesOrSales(id, mode = "trades") {
@@ -2248,11 +2395,11 @@ async function loadTradesOrSales(id, mode = "trades") {
       `;
     }).join("");
   } catch {
-    box.innerHTML = `<div class="empty-box plain">暂未拉取到该卡的${mode === "trades" ? "挂单" : "成交"}明细（不影响上方实时一口价参考）。</div>`;
+    box.innerHTML = `<div class="empty-box plain">暂未拉取到该卡的${mode === "trades" ? "挂单" : "成交"}明细（不影响上方实时一口价）。</div>`;
   }
 }
 
-// ==================== TAB 4: 持仓盯盘 + 绿茵阵容估价 ====================
+// ==================== TAB 4: 持仓盯盘 & 绿茵全卡面阵容 ====================
 function renderPortfolio() {
   const list = document.getElementById("pfList");
   let cost = 0, val = 0, net = 0;
@@ -2269,23 +2416,23 @@ function renderPortfolio() {
   pEl.className = `sum-val ${net >= 0 ? "pos-green" : "neg-red"}`;
 
   if (!state.portfolio.length) {
-    list.innerHTML = `<div class="empty-box">还没有盯盘球员。在首页或球员库点任意球员即可加入持仓。</div>`;
+    list.innerHTML = `<div class="empty-box">还没有盯盘球员。在首页或球员库点任意卡面即可加入持仓。</div>`;
     return;
   }
-
   list.innerHTML = state.portfolio.map((p) => {
     const q = Number(p.qty) || 1, b = Number(p.buyPrice) || 0;
     const c = p.currentPcPrice != null ? Number(p.currentPcPrice) : null;
     const netT = c != null ? (Math.floor(c * 0.95) - b) * q : null;
     const hit = p.targetPrice && c != null && c >= Number(p.targetPrice);
     const cn = p.cnName || trNameLocal(p.name) || p.name;
+    const miniCard = renderFutCard({ ...p, posCn: trPos(p.position), versionCn: p.versionCn || trVer(p.version, p.special) }, { size: "mini", showPrice: false });
     return `
       <div class="pf-card ${hit ? "hit" : ""}">
         <div class="pf-head">
           <div class="pf-head-l">
-            ${renderImg(p, "pf-ava")}
+            ${miniCard}
             <div style="min-width:0;">
-              <div class="row-name">${p.rating || ""} ${esc(cn)} <span class="ver-pill">${esc(p.versionCn || trVer(p.version))}</span></div>
+              <div class="row-name">${p.rating || ""} ${esc(cn)} <span class="ver-pill">${esc(p.versionCn || trVer(p.version, p.special))}</span></div>
               <div class="row-meta">持仓 ${q} 张${p.targetPrice ? ` · 目标 ${fmtCoins(p.targetPrice)}` : ""}${hit ? " · 🔔 已到目标价" : ""}</div>
             </div>
           </div>
@@ -2307,9 +2454,7 @@ function renderPortfolio() {
   list.querySelectorAll("[data-del-pf]").forEach((btn) => {
     btn.addEventListener("click", () => {
       state.portfolio = state.portfolio.filter((x) => x.id !== btn.dataset.delPf);
-      saveJSON(KEY_PF, state.portfolio);
-      renderPortfolio();
-      toast("已移除");
+      saveJSON(KEY_PF, state.portfolio); renderPortfolio(); toast("已移除");
     });
   });
 }
@@ -2317,7 +2462,6 @@ function renderPortfolio() {
 async function batchRefreshIds(records, onDone) {
   if (!records.length) return 0;
   let updated = 0;
-  // 先尝试批量接口 /v1/items/batch?ids=...
   try {
     const ids = [...new Set(records.map((r) => r.id))].join(",");
     const res = await apiGet("/v1/items/batch", { ids });
@@ -2325,31 +2469,17 @@ async function batchRefreshIds(records, onDone) {
     if (Array.isArray(arr) && arr.length) {
       const byId = new Map(arr.map((x) => [String(x.id ?? x.item_id ?? ""), normItem(x)]));
       records.forEach((rec) => {
-        const it = byId.get(rec.id);
-        const p = it ? getCurPrice(it) : null;
-        if (p != null) {
-          rec.currentPcPrice = p;
-          rec.asset_id = it.asset_id || rec.asset_id;
-          rec.updatedAt = Math.floor(Date.now() / 1000);
-          updated++;
-        }
+        const it = byId.get(rec.id), p = it ? getCurPrice(it) : null;
+        if (p != null) { rec.currentPcPrice = p; rec.asset_id = it.asset_id || rec.asset_id; rec.updatedAt = Math.floor(Date.now() / 1000); updated++; }
       });
       if (updated > 0) { onDone(); return updated; }
     }
   } catch {}
-
-  // 逐条兜底刷新
   for (const rec of records) {
     try {
       const res = await apiGet(`/v1/items/${encodeURIComponent(rec.id)}`);
-      const it = normItem(res.item || res);
-      const p = getCurPrice(it);
-      if (p != null) {
-        rec.currentPcPrice = p;
-        rec.asset_id = it.asset_id || rec.asset_id;
-        rec.updatedAt = Math.floor(Date.now() / 1000);
-        updated++;
-      }
+      const it = normItem(res.item || res), p = getCurPrice(it);
+      if (p != null) { rec.currentPcPrice = p; rec.asset_id = it.asset_id || rec.asset_id; rec.updatedAt = Math.floor(Date.now() / 1000); updated++; }
     } catch {}
   }
   onDone();
@@ -2372,7 +2502,6 @@ function renderSquadPitch() {
     totalCoins += Number(p.currentPcPrice) || 0;
     totalOvr += Number(p.rating) || 0;
   });
-
   document.getElementById("sqCount").textContent = `${state.squad.length}/11`;
   document.getElementById("sqAvgOvr").textContent = state.squad.length ? Math.round(totalOvr / state.squad.length) : 0;
   document.getElementById("sqTotalCoins").textContent = fmtCoins(totalCoins);
@@ -2383,22 +2512,21 @@ function renderSquadPitch() {
       el.innerHTML = `<span style="font-size:11px;color:rgba(255,255,255,0.35);align-self:center;">空位</span>`;
       return;
     }
-    el.innerHTML = groups[g].map((p) => `
-      <div class="pitch-player" data-sq-open="${esc(p.id)}">
-        <span class="pp-ovr">${p.rating}</span>
-        <button class="pp-del" data-sq-del="${esc(p.id)}">×</button>
-        ${renderImg(p, "")}
-        <div class="pp-name">${esc(p.cnName || trNameLocal(p.name) || p.name)}</div>
-        <div class="pp-price">${p.currentPcPrice ? fmtShortCoins(p.currentPcPrice) : "待估"}</div>
-      </div>
-    `).join("");
-
+    el.innerHTML = groups[g].map((p) => {
+      const card = renderFutCard({ ...p, posCn: trPos(p.position), versionCn: p.versionCn || trVer(p.version, p.special) }, { size: "xs", showPrice: false });
+      return `
+        <div class="pitch-slot">
+          <button class="pp-del" data-sq-del="${esc(p.id)}">×</button>
+          ${card}
+          <div class="pp-price">${p.currentPcPrice ? fmtShortCoins(p.currentPcPrice) : "待估"}</div>
+        </div>
+      `;
+    }).join("");
     el.querySelectorAll("[data-sq-del]").forEach((btn) => {
       btn.addEventListener("click", (e) => {
         e.stopPropagation();
         state.squad = state.squad.filter((x) => x.id !== btn.dataset.sqDel);
-        saveJSON(KEY_SQ, state.squad);
-        renderSquadPitch();
+        saveJSON(KEY_SQ, state.squad); renderSquadPitch();
       });
     });
   });
@@ -2406,13 +2534,10 @@ function renderSquadPitch() {
 
 // ==================== 税费器 ====================
 function calcTax() {
-  const b = Number(document.getElementById("taxBuy").value);
-  const s = Number(document.getElementById("taxSell").value);
+  const b = Number(document.getElementById("taxBuy").value), s = Number(document.getElementById("taxSell").value);
   const out = document.getElementById("taxOut");
   if (!b && !s) { out.textContent = "输入买入价和卖出价，自动计算 EA 5% 扣税、保本价与净利润。"; return; }
-  const be = b > 0 ? Math.ceil(b / 0.95) : 0;
-  const tax = s > 0 ? Math.ceil(s * 0.05) : 0;
-  const got = s > 0 ? Math.floor(s * 0.95) : 0;
+  const be = b > 0 ? Math.ceil(b / 0.95) : 0, tax = s > 0 ? Math.ceil(s * 0.05) : 0, got = s > 0 ? Math.floor(s * 0.95) : 0;
   const prof = b > 0 && s > 0 ? got - b : null;
   out.innerHTML = `
     ${b > 0 ? `• 保本卖出价：<strong>${fmtCoins(be)}</strong> 金币<br/>` : ""}
@@ -2421,13 +2546,12 @@ function calcTax() {
   `;
 }
 
-// ==================== 页面切换与初始化 ====================
+// ==================== 初始化与导航 ====================
 function switchTab(tab) {
   state.tab = tab;
   document.querySelectorAll(".tab-view").forEach((v) => v.classList.remove("active"));
   document.getElementById(`view-${tab}`).classList.add("active");
   document.querySelectorAll(".bottom-nav .nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
-
   if (tab === "players" && !state.loaded.players) runDbPreset("top");
   if (tab === "sbc") {
     if (state.sbcSub === "new" && !state.loaded.new) loadNewTab();
@@ -2448,17 +2572,14 @@ function init() {
   document.getElementById("chkAutoTr").checked = state.cfg.autoTranslate;
   document.getElementById("apiBaseInput").value = state.cfg.apiBase;
   document.getElementById("apiKeyInput").value = state.cfg.apiKey;
+  document.querySelectorAll("[data-view-mode]").forEach((b) => b.classList.toggle("active", b.dataset.viewMode === (state.cfg.dbViewMode || "cards")));
 
-  // 底部导航 & 页内跳转
   document.querySelectorAll(".bottom-nav .nav-btn").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
   document.querySelectorAll("[data-jump]").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.jump)));
 
-  // 顶部快捷切换 PC / 主机
   document.getElementById("btnTogglePlatform").addEventListener("click", () => {
     state.cfg.platform = mainPlat() === "pc" ? "console" : "pc";
-    saveJSON(KEY_CFG, state.cfg);
-    syncPlatUI();
-    toast(`已切换至 ${platLabel(mainPlat())} 市场报价`);
+    saveJSON(KEY_CFG, state.cfg); syncPlatUI(); toast(`已切换至 ${platLabel(mainPlat())} 市场报价`);
     if (state.tab === "home") loadHome();
     else if (state.tab === "players" && state.lastDbQuery) {
       state.lastDbQuery.params.price_platform = mainPlat();
@@ -2466,7 +2587,6 @@ function init() {
     }
   });
 
-  // 顶部刷新
   document.getElementById("btnGlobalRefresh").addEventListener("click", () => {
     if (state.tab === "home") loadHome();
     else if (state.tab === "players" && state.lastDbQuery) fetchDb(state.lastDbQuery.params, state.lastDbQuery.label);
@@ -2474,22 +2594,24 @@ function init() {
       if (state.sbcSub === "new") loadNewTab();
       if (state.sbcSub === "sbcs") loadSbcsTab(document.getElementById("sbcSearchInput").value.trim());
       if (state.sbcSub === "events") loadEventsTab();
-    } else if (state.tab === "squad") {
-      document.getElementById("btnRefreshPf").click();
-    }
+    } else if (state.tab === "squad") document.getElementById("btnRefreshPf").click();
   });
 
-  // 首页搜索 -> 跳转球员库并搜索
-  const doHomeSearch = () => {
-    const v = document.getElementById("homeSearchInput").value.trim();
-    switchTab("players");
-    runDbSearch(v);
-  };
+  // 全卡面 / 列表视图切换
+  document.querySelectorAll("[data-view-mode]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.cfg.dbViewMode = btn.dataset.viewMode;
+      saveJSON(KEY_CFG, state.cfg);
+      document.querySelectorAll("[data-view-mode]").forEach((b) => b.classList.toggle("active", b.dataset.viewMode === state.cfg.dbViewMode));
+      if (state.lastDbItems.length) renderDbItems(state.lastDbItems);
+    });
+  });
+
+  const doHomeSearch = () => { const v = document.getElementById("homeSearchInput").value.trim(); switchTab("players"); runDbSearch(v); };
   document.getElementById("btnHomeSearch").addEventListener("click", doHomeSearch);
   document.getElementById("homeSearchInput").addEventListener("keydown", (e) => { if (e.key === "Enter") doHomeSearch(); });
   document.getElementById("btnLoadFodder").addEventListener("click", loadFodderBoard);
 
-  // 点击狗粮评分格子 -> 跳球员库查该评分最低价
   document.querySelectorAll("[data-fodder]").forEach((cell) => {
     cell.addEventListener("click", () => {
       const r = cell.dataset.fodder;
@@ -2498,27 +2620,23 @@ function init() {
       document.getElementById("dbPosition").value = "";
       document.getElementById("dbSort").value = "price_asc";
       document.getElementById("dbRating").value = r === "90" ? "90-99" : `${r}-${r}`;
-      fetchDb({ rating_min: r, rating_max: r, price_platform: mainPlat(), price_min: 1, sort: "price_asc", limit: 25 }, `最便宜 ${r} 评分狗粮`);
+      fetchDb({ rating_min: r, rating_max: r, price_platform: mainPlat(), price_min: 1, sort: "price_asc", limit: 24 }, `最便宜 ${r} 评分狗粮`);
     });
   });
 
-  // 球员库搜索与筛选
   document.getElementById("btnDbSearch").addEventListener("click", () => runDbSearch());
   document.getElementById("dbSearchInput").addEventListener("keydown", (e) => { if (e.key === "Enter") runDbSearch(); });
   ["dbSort", "dbRating", "dbPosition"].forEach((id) => document.getElementById(id).addEventListener("change", () => runDbSearch()));
   document.querySelectorAll("#dbPresetChips .chip").forEach((c) => {
     c.addEventListener("click", () => {
       document.querySelectorAll("#dbPresetChips .chip").forEach((x) => x.classList.remove("active"));
-      c.classList.add("active");
-      runDbPreset(c.dataset.preset);
+      c.classList.add("active"); runDbPreset(c.dataset.preset);
     });
   });
 
-  // SBC 子标签
   document.querySelectorAll("[data-sub]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const sub = btn.dataset.sub;
-      state.sbcSub = sub;
+      const sub = btn.dataset.sub; state.sbcSub = sub;
       document.querySelectorAll("[data-sub]").forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
       document.querySelectorAll("#view-sbc .sub-view").forEach((v) => v.classList.remove("active"));
@@ -2531,7 +2649,6 @@ function init() {
   document.getElementById("btnSbcSearch").addEventListener("click", () => loadSbcsTab(document.getElementById("sbcSearchInput").value.trim()));
   document.getElementById("sbcSearchInput").addEventListener("keydown", (e) => { if (e.key === "Enter") loadSbcsTab(e.target.value.trim()); });
 
-  // 阵容/持仓子标签
   document.querySelectorAll("[data-sqsub]").forEach((btn) => {
     btn.addEventListener("click", () => {
       state.sqSub = btn.dataset.sqsub;
@@ -2539,28 +2656,23 @@ function init() {
       btn.classList.add("active");
       document.querySelectorAll("#view-squad .sub-view").forEach((v) => v.classList.remove("active"));
       document.getElementById(`sqsub-${state.sqSub}`).classList.add("active");
-      if (state.sqSub === "pitch") renderSquadPitch();
-      else renderPortfolio();
+      if (state.sqSub === "pitch") renderSquadPitch(); else renderPortfolio();
     });
   });
 
-  // 详情抽屉按钮
   document.querySelectorAll("[data-h]").forEach((b) => {
     b.addEventListener("click", () => {
       if (!state.modalItem) return;
       document.querySelectorAll("[data-h]").forEach((x) => x.classList.remove("active"));
-      b.classList.add("active");
-      loadHistory(state.modalItem.id, Number(b.dataset.h));
+      b.classList.add("active"); loadHistory(state.modalItem.id, Number(b.dataset.h));
     });
   });
-
   document.querySelectorAll("[data-trade-tab]").forEach((b) => {
     b.addEventListener("click", () => {
       if (!state.modalItem) return;
       state.modalTradeTab = b.dataset.tradeTab;
       document.querySelectorAll("[data-trade-tab]").forEach((x) => x.classList.remove("active"));
-      b.classList.add("active");
-      loadTradesOrSales(state.modalItem.id, state.modalTradeTab);
+      b.classList.add("active"); loadTradesOrSales(state.modalItem.id, state.modalTradeTab);
     });
   });
 
@@ -2570,26 +2682,26 @@ function init() {
   });
 
   document.getElementById("btnAddSquad").addEventListener("click", () => {
-    const it = state.modalItem;
-    if (!it) return;
+    const it = state.modalItem; if (!it) return;
     if (state.squad.some((x) => x.id === it.id)) { toast("该球员已在首发阵容中"); return; }
     if (state.squad.length >= 11) { toast("首发已满 11 人，请先去阵容页移除一人"); return; }
     state.squad.push({
       id: it.id, asset_id: it.asset_id, name: it.name, cnName: it.cnName,
       rating: it.rating, position: it.position, version: it.version, versionCn: it.versionCn,
-      special: it.special, currentPcPrice: getCurPrice(it), updatedAt: Math.floor(Date.now() / 1000),
+      special: it.special, nation: it.nation, club: it.club, league: it.league,
+      currentPcPrice: getCurPrice(it), updatedAt: Math.floor(Date.now() / 1000),
     });
     saveJSON(KEY_SQ, state.squad);
-    toast(`已将 ${it.cnName || it.name} 加入首发阵容 (${state.squad.length}/11)`);
+    toast(`已加入首发阵容 (${state.squad.length}/11)`);
   });
 
   document.getElementById("btnSaveWatch").addEventListener("click", () => {
-    const it = state.modalItem;
-    if (!it) return;
+    const it = state.modalItem; if (!it) return;
     const rec = {
       id: it.id, asset_id: it.asset_id, name: it.name, cnName: it.cnName,
       rating: it.rating, position: it.position, version: it.version, versionCn: it.versionCn,
-      special: it.special, buyPrice: Number(document.getElementById("wBuy").value) || 0,
+      special: it.special, nation: it.nation, club: it.club, league: it.league,
+      buyPrice: Number(document.getElementById("wBuy").value) || 0,
       qty: Math.max(1, Number(document.getElementById("wQty").value) || 1),
       targetPrice: Number(document.getElementById("wTarget").value) || null,
       currentPcPrice: getCurPrice(it), updatedAt: Math.floor(Date.now() / 1000),
@@ -2601,11 +2713,9 @@ function init() {
     toast(`已加入持仓盯盘：${it.cnName || it.name}`);
   });
 
-  // 持仓 & 阵容刷新
   document.getElementById("btnRefreshPf").addEventListener("click", async () => {
     if (!state.portfolio.length) { toast("持仓列表为空"); return; }
-    const btn = document.getElementById("btnRefreshPf");
-    btn.disabled = true; btn.textContent = "正在刷新...";
+    const btn = document.getElementById("btnRefreshPf"); btn.disabled = true; btn.textContent = "正在刷新...";
     const n = await batchRefreshIds(state.portfolio, () => { saveJSON(KEY_PF, state.portfolio); renderPortfolio(); });
     btn.disabled = false; btn.textContent = "一键刷新持仓现价";
     toast(`已刷新 ${n}/${state.portfolio.length} 张卡现价`);
@@ -2613,8 +2723,7 @@ function init() {
 
   document.getElementById("btnRefreshSquad").addEventListener("click", async () => {
     if (!state.squad.length) { toast("阵容还是空的"); return; }
-    const btn = document.getElementById("btnRefreshSquad");
-    btn.disabled = true; btn.textContent = "刷新整套阵容中...";
+    const btn = document.getElementById("btnRefreshSquad"); btn.disabled = true; btn.textContent = "刷新整套阵容中...";
     const n = await batchRefreshIds(state.squad, () => { saveJSON(KEY_SQ, state.squad); renderSquadPitch(); });
     btn.disabled = false; btn.textContent = "刷新整套阵容最新价格";
     toast(`已更新 ${n}/${state.squad.length} 名首发球员现价`);
@@ -2622,56 +2731,38 @@ function init() {
 
   document.getElementById("btnClearSquad").addEventListener("click", () => {
     if (!state.squad.length) return;
-    if (confirm("确定清空当前首发阵容吗？")) {
-      state.squad = [];
-      saveJSON(KEY_SQ, state.squad);
-      renderSquadPitch();
-      toast("阵容已清空");
-    }
+    if (confirm("确定清空当前首发阵容吗？")) { state.squad = []; saveJSON(KEY_SQ, state.squad); renderSquadPitch(); toast("阵容已清空"); }
   });
 
-  // 税费器
   document.getElementById("btnOpenTax").addEventListener("click", () => document.getElementById("taxModal").classList.remove("hidden"));
   document.getElementById("taxBuy").addEventListener("input", calcTax);
   document.getElementById("taxSell").addEventListener("input", calcTax);
 
-  // 设置项
   document.getElementById("chkPcFirst").addEventListener("change", (e) => {
-    state.cfg.platform = e.target.checked ? "pc" : "console";
-    saveJSON(KEY_CFG, state.cfg);
-    syncPlatUI();
+    state.cfg.platform = e.target.checked ? "pc" : "console"; saveJSON(KEY_CFG, state.cfg); syncPlatUI();
     toast(`默认平台：${platLabel(mainPlat())}`);
   });
   document.getElementById("chkShowImg").addEventListener("change", (e) => {
-    state.cfg.showImages = e.target.checked;
-    saveJSON(KEY_CFG, state.cfg);
-    toast(e.target.checked ? "已开启球员头像" : "已关闭球员头像");
+    state.cfg.showImages = e.target.checked; saveJSON(KEY_CFG, state.cfg);
+    toast(e.target.checked ? "已开启球员图片" : "已关闭球员图片");
   });
   document.getElementById("chkAutoTr").addEventListener("change", (e) => {
-    state.cfg.autoTranslate = e.target.checked;
-    saveJSON(KEY_CFG, state.cfg);
+    state.cfg.autoTranslate = e.target.checked; saveJSON(KEY_CFG, state.cfg);
     toast(e.target.checked ? "已开启在线自动翻译" : "仅使用离线中文词典");
   });
-  document.getElementById("btnClearTrCache").addEventListener("click", () => {
-    state.trCache = {}; localStorage.removeItem(KEY_TR); toast("已清空翻译缓存");
-  });
+  document.getElementById("btnClearTrCache").addEventListener("click", () => { state.trCache = {}; localStorage.removeItem(KEY_TR); toast("已清空翻译缓存"); });
   document.getElementById("btnSaveCfg").addEventListener("click", () => {
     state.cfg.apiBase = document.getElementById("apiBaseInput").value.trim() || DEFAULT_CFG.apiBase;
     state.cfg.apiKey = document.getElementById("apiKeyInput").value.trim();
-    saveJSON(KEY_CFG, state.cfg);
-    toast("接口设置已保存");
+    saveJSON(KEY_CFG, state.cfg); toast("接口设置已保存");
   });
   document.getElementById("btnTestApi").addEventListener("click", async () => {
-    const out = document.getElementById("testOutput");
-    out.classList.remove("hidden");
-    out.textContent = "测试连接中...";
+    const out = document.getElementById("testOutput"); out.classList.remove("hidden"); out.textContent = "测试连接中...";
     const t0 = Date.now();
     try {
       const r = await apiGet("/v1/items", { rating_min: 86, rating_max: 86, price_platform: mainPlat(), price_min: 1, sort: "price_asc", limit: 1 });
       out.textContent = `✅ 连接成功 (${Date.now() - t0}ms)\n` + JSON.stringify(r, null, 2).slice(0, 700);
-    } catch (e) {
-      out.textContent = `❌ 连接失败：\n${e.message}`;
-    }
+    } catch (e) { out.textContent = `❌ 连接失败：\n${e.message}`; }
   });
 
   document.getElementById("btnExportAll").addEventListener("click", async () => {
@@ -2680,28 +2771,20 @@ function init() {
     catch { prompt("请全选复制下方备份：", str); }
   });
   document.getElementById("btnImportAll").addEventListener("click", () => {
-    const str = prompt("请粘贴备份 JSON：");
-    if (!str) return;
+    const str = prompt("请粘贴备份 JSON："); if (!str) return;
     try {
       const p = JSON.parse(str);
-      if (Array.isArray(p)) { state.portfolio = p; }
-      else {
-        if (Array.isArray(p.portfolio)) state.portfolio = p.portfolio;
-        if (Array.isArray(p.squad)) state.squad = p.squad;
-      }
-      saveJSON(KEY_PF, state.portfolio);
-      saveJSON(KEY_SQ, state.squad);
-      renderPortfolio(); renderSquadPitch();
-      toast("备份导入成功");
+      if (Array.isArray(p)) state.portfolio = p;
+      else { if (Array.isArray(p.portfolio)) state.portfolio = p.portfolio; if (Array.isArray(p.squad)) state.squad = p.squad; }
+      saveJSON(KEY_PF, state.portfolio); saveJSON(KEY_SQ, state.squad);
+      renderPortfolio(); renderSquadPitch(); toast("备份导入成功");
     } catch { toast("JSON 格式错误"); }
   });
 
-  // 通用关闭弹窗
   document.querySelectorAll("[data-close]").forEach((el) => {
     el.addEventListener("click", () => document.getElementById(el.dataset.close).classList.add("hidden"));
   });
 
-  // 启动加载首页
   loadHome();
 }
 
